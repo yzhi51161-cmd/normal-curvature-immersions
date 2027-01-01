@@ -2,6 +2,12 @@
 
 Preprints and exact rational/symbolic verification suite on immersions with small normal curvature in Euclidean balls and Riemannian manifolds, conformal comparison for partial scalar curvature, and dual obstruction measures for conformal curvature improvement.
 
+- **Web & PDF Index (GitHub Pages):** https://yzhi51161-cmd.github.io/normal-curvature-immersions/
+
+## Disclosure of Computational and AI Assistance
+
+OpenAI Codex was used as a research and editing assistant during proof exploration, literature cross-checking, and manuscript drafting. All mathematical arguments were independently audited line by line, external theorem citations were verified against primary sources, and the pointwise algebraic identities, curvature tensors, quartic bounds, and explicit immersion models are independently checked by the offline exact rational/symbolic script in `verification/verify_all.py`.
+
 ## Summary of Manuscripts
 
 This repository contains three self-contained manuscripts together with an offline zero-dependency Python 3 verification suite covering their pointwise algebraic identities, curvature formulas, and explicit geometric models.
@@ -41,8 +47,9 @@ For $2 \le q \le n$, let $S_q(E) = \sum_{1 \le i < j \le q} K(e_i, e_j)$ be the 
 | `papers/01-four-manifolds-virtually-free/` | Compiled PDF, standalone LaTeX source, and vector figures (`separator.pdf`, `ray.pdf`) for Manuscript 1. |
 | `papers/02-partial-scalar-curvature-rigidity/` | Compiled PDF and standalone LaTeX source for Manuscript 2. |
 | `papers/03-conformal-improvement-obstructions/` | Compiled PDF and standalone LaTeX source for Manuscript 3. |
+| `docs/` | Static academic landing pages (with Highwire Press / Google Scholar metadata), direct static PDFs, `sitemap.xml`, and `robots.txt` served via GitHub Pages. |
 | `verification/` | Offline Python 3 standard-library exact rational and symbolic verification suite (`verify_all.py`). |
-| `timestamps/` | SHA-256 checksums (`SHA256SUMS.txt`), authorship commitment hash (`AUTHOR_COMMITMENT.txt`), and timestamp proofs upon release. |
+| `timestamps/` | SHA-256 checksums (`SHA256SUMS.txt`), authorship commitment hash (`AUTHOR_COMMITMENT.txt`), and OpenTimestamps (`.ots`) proofs. |
 
 ## Reproducing the Exact Algebraic Checks
 

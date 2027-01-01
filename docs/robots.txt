@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yzhi51161-cmd.github.io/normal-curvature-immersions/sitemap.xml

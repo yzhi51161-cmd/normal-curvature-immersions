@@ -1,0 +1,430 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!45!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Zcal}{\mathcal{Z}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\II}{\mathrm{II}}
+
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\spn}{span}
+
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\title[Dual obstructions for conformal partial scalar curvature]{Dual obstruction measures for conformal improvement of nonnegative partial scalar curvature}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $(M^n, g)$ be a closed Riemannian manifold whose $q$-dimensional partial scalar curvature $S_q^g(E) = \sum_{1 \le i < j \le q} K_g(e_i, e_j)$ is nonnegative on every $q$-dimensional tangent subspace $E$ ($2 \le q \le n$). We characterize when the conformal class $[g]$ contains a metric with strictly positive $S_q$: global conformal improvement is equivalent to arbitrarily small smooth conformal improvement, to the existence of a smooth function whose Hessian has strictly positive trace on every degenerate $q$-plane, and to the absence of a gradient-balanced Radon probability measure supported on the zero-curvature locus $\Zcal_q(g) \subset \Gr_q(TM)$. Using radial cutoffs and a monotonicity formula, we show that the base projection $\nu$ of any obstruction measure satisfies $\nu(B_\rho(p)) \le C \rho^q$, so that vanishing $q$-dimensional Hausdorff measure $\Hcal_g^q(Z_q(g)) = 0$ of the basepoint set $Z_q(g) = \pi(\Zcal_q(g))$ guarantees arbitrarily small conformal improvement for every $2 \le q \le n$, extending the $q = 2$ theorem of Liu and Qian. When $Z_q(g)$ is contained in a finite union of closed embedded $q$-dimensional submanifolds with finite pairwise intersections, we classify all obstruction measures completely as convex combinations of normalized volume measures lifted to the tangent planes of those components that are minimal and everywhere $S_q$-degenerate. Finally, we apply this duality to critical Euclidean-ball immersions at maximal normal curvature squared $3q/(q+2)$ and construct an explicit counterexample on the flat three-torus showing that gradient-balanced obstruction measures need not be stationary varifolds.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Suppose $(M^n, g)$ is a closed smooth Riemannian manifold with nonnegative curvature of some type---for instance, nonnegative sectional curvature or nonnegative intermediate scalar curvature. A basic question in conformal geometry is to determine when the conformal class $[g]$ contains a metric for which the curvature becomes strictly positive everywhere, and to understand the geometric structure of the degenerate locus when no such conformal improvement exists.
+
+We fix an integer $2 \le q \le n$. For a $q$-dimensional subspace $E \in \Gr_q(T_x M)$ with $g$-orthonormal basis $\{e_1, \dots, e_q\}$, we define the \emph{$q$-dimensional partial scalar curvature} and the \emph{$E$-trace of the Hessian} by
+\[
+  S_q^g(E) = \sum_{1 \le i < j \le q} K_g(e_i, e_j), \qquad L_E^g h = \sum_{i=1}^q \nabla_g^2 h(e_i, e_i),
+\]
+where sectional curvature is normalized so that the unit sphere has curvature $1$. Both expressions are traces and therefore independent of the orthonormal basis of $E$; we have $S_2^g = K_g$ and $2 S_n^g = \Scal_g$, while positivity of $S_q^g$ corresponds in orthogonal-complement notation to positivity of $(p, n)$-intermediate scalar curvature for $p = n - q$~\cite{BSW21}. Let $\pi \colon \Gr_q(TM) \to M$ be the bundle projection, and distinguish the compact degenerate locus in the Grassmannian from its basepoint projection in $M$:
+\[
+  \Zcal_q(g) = \bigl\{(x, E) \in \Gr_q(TM) : S_q^g(E) = 0\bigr\}, \qquad Z_q(g) = \pi\bigl(\Zcal_q(g)\bigr).
+\]
+Throughout, $(M^n, g)$ is assumed closed and nonempty (possibly disconnected or non-orientable), and $\Hcal_g^q$ denotes the $q$-dimensional Hausdorff measure induced by the Riemannian distance $d_g$.
+
+Earlier investigations of curvature-increasing conformal or metric deformations go back to Strake~\cite{Str87} and Bettiol~\cite{Bet14}, where totally geodesic flat tori already appeared as first-order obstructions, while the condition $L_E^g h > 0$ along a specified plane family is the geometric plurisubharmonicity condition of Harvey and Lawson~\cite{HL12}. Recently, Liu and Qian~\cite{LQ26} proved in the sectional curvature case ($q = 2$) that $\Hcal_g^2(Z_2(g)) = 0$ suffices for arbitrarily small smooth conformal perturbations to yield positive sectional curvature, and constructed a real-analytic nonnegatively curved metric on $L(5,2) \times S^3$ whose flat $2$-planes are precisely the tangent planes of three embedded totally geodesic flat $2$-tori with finite pairwise intersections.
+
+Our first result reduces conformal improvement of $S_q^g \ge 0$ to a linear condition on $\Zcal_q(g)$ and gives its exact dual measure-theoretic obstruction.
+
+\begin{maintheorem}\label{thm:duality}
+Let $(M^n, g)$ be a closed smooth Riemannian manifold with $S_q^g \ge 0$ for some $2 \le q \le n$. The following four statements are equivalent:
+\begin{enumerate}
+  \item[(a)] There exists $\varphi \in C^\infty(M)$ such that $S_q^{e^{-2\varphi}g} > 0$ everywhere.
+  \item[(b)] There exists $h \in C^\infty(M)$ such that $L_E^g h(x) > 0$ for every $(x, E) \in \Zcal_q(g)$.
+  \item[(c)] There exists $h \in C^\infty(M)$ such that $S_q^{e^{-2\varepsilon h}g} > 0$ for all sufficiently small $\varepsilon > 0$ (in particular, $g$ is approximated in $C^\infty$ by conformal metrics with $S_q > 0$).
+  \item[(d)] There is no Radon probability measure $\mu$ supported on $\Zcal_q(g)$ satisfying
+  \begin{equation}\label{eq:balanced}
+    \int_{\Zcal_q(g)} L_E^g h(x) \, d\mu(x, E) = 0 \qquad \text{for every } h \in C^\infty(M).
+  \end{equation}
+\end{enumerate}
+\end{maintheorem}
+
+Viewing $\mu$ as an unoriented $q$-varifold, condition~\eqref{eq:balanced} asserts that its first variation $\delta \mu(X) = \int \diver_E X \, d\mu$ vanishes on all \emph{gradient} vector fields $X = \nabla h$. Even though this is strictly weaker than varifold stationarity (as we demonstrate on the flat three-torus in Proposition~\ref{prop:T3-counterexample}), testing~\eqref{eq:balanced} against radial distance cutoffs yields a monotonicity inequality strong enough to produce a $q$-dimensional lower density bound on the base projection $\nu = \pi_\# \mu$.
+
+\begin{maintheorem}\label{thm:hausdorff}
+Let $(M^n, g)$ be a closed smooth Riemannian manifold with $S_q^g \ge 0$ ($2 \le q \le n$). If $[g]$ contains no metric with strictly positive $S_q$, then for every Radon probability measure $\mu$ on $\Zcal_q(g)$ satisfying~\eqref{eq:balanced}, its base projection $\nu = \pi_\# \mu$ satisfies $\nu(Z_q(g)) = 1$ and
+\begin{equation}\label{eq:ball-growth}
+  \nu\bigl(B_\rho(p)\bigr) \le C \rho^q \qquad \text{for all } p \in M \text{ and } 0 < \rho < s_*,
+\end{equation}
+where $C, s_* > 0$ depend only on $(M, g)$ and $q$. Consequently, $\Hcal_g^q(Z_q(g)) > 0$ and $\dim_{\mathrm{H}} Z_q(g) \ge q$. Equivalently, if $\Hcal_g^q(Z_q(g)) = 0$, then there is a fixed $h \in C^\infty(M)$ such that $S_q^{e^{-2\varepsilon h}g} > 0$ for all sufficiently small $\varepsilon > 0$.
+\end{maintheorem}
+
+Theorem~\ref{thm:hausdorff} extends the conformal removability theorem of Liu--Qian~\cite{LQ26} from $q = 2$ to all $2 \le q \le n$ by a short, unified duality argument (we do not construct examples attaining the dimension threshold $q$ for $q > 2$). When $Z_q(g)$ lies in a finite union of closed embedded $q$-submanifolds meeting only in finitely many points---precisely the geometry of the Liu--Qian example---we can determine the full convex set of obstruction measures explicitly.
+
+\begin{maintheorem}\label{thm:submanifold-class}
+Let $(M^n, g)$ be a closed smooth Riemannian manifold with $S_q^g \ge 0$ ($2 \le q \le n$). Suppose that $Z_q(g) \subset \bigcup_{i=1}^\ell \Sigma_i$, where each $\Sigma_i \subset M$ is a nonempty, connected, closed, smoothly embedded $q$-dimensional submanifold without boundary, and $\Sigma_i \cap \Sigma_j$ is finite for all $i \ne j$. Let $H_{\Sigma_i} = \tr_{\Sigma_i} \II_{\Sigma_i}^M$ denote the mean curvature vector of $\Sigma_i$, and set
+\[
+  I = \bigl\{ i \in \{1, \dots, \ell\} : H_{\Sigma_i} \equiv 0 \text{ on } \Sigma_i \text{ and } S_q^g(T_x \Sigma_i) = 0 \text{ for all } x \in \Sigma_i \bigr\}.
+\]
+Then $[g]$ contains a metric with strictly positive $S_q$ if and only if $I = \varnothing$, in which case a single smooth $h$ gives $S_q^{e^{-2\varepsilon h}g} > 0$ for all sufficiently small $\varepsilon > 0$. When $I \ne \varnothing$, writing $\iota_i(x) = (x, T_x \Sigma_i)$, the set of all Radon probability measures $\mu$ on $\Zcal_q(g)$ satisfying~\eqref{eq:balanced} is precisely the simplex
+\begin{equation}\label{eq:simplex}
+  \mu = \sum_{i \in I} a_i \, (\iota_i)_\# \left(\frac{dV_{\Sigma_i}}{\Vol(\Sigma_i)}\right), \qquad a_i \ge 0, \qquad \sum_{i \in I} a_i = 1,
+\end{equation}
+with unique weights $a_i$. Neither transversality of intersections nor total geodesicity of $\Sigma_i$ is assumed.
+\end{maintheorem}
+
+The key analytic step in Theorem~\ref{thm:submanifold-class} shows that on each punctured submanifold $\Sigma_i^\circ = \Sigma_i \setminus \bigcup_{j \ne i} \Sigma_j$, the projected measure has a smooth nonnegative harmonic density $w$, and a logarithmic capacity cutoff around the finitely many intersection points implies $\nabla \log(1 + w) \equiv 0$ without needing any a priori integrability or boundedness of $w$ near the punctures.
+
+Finally, we apply Theorems~\ref{thm:duality} and~\ref{thm:hausdorff} to smooth immersions $f \colon M^n \looparrowright \overline{B}^N(1) \subset \R^N$ attaining the critical normal curvature threshold $k^2 := \max_{x,\,|v|_g=1}|A_x(v,v)|^2 = \frac{3q}{q+2}$ (cf.~\cite{Pet23,CL26}), where the radial conformal metric $g_0 = e^{-c|f|^2} g$ with $c = \frac{3q}{2(q-1)}$ automatically satisfies $S_q^{g_0} \ge 0$.
+
+\begin{maintheorem}\label{thm:critical-ball}
+Let $f \colon M^n \looparrowright \overline{B}^N(1) \subset \R^N$ be a smooth immersion of a closed manifold with induced metric $g$ and Euclidean second fundamental form $A(X, Y) = D_X^{\R^N}(df(Y)) - df(\nabla_X Y)$. Suppose $k^2 = \frac{3q}{q+2}$ for some $2 \le q \le n$, and set $g_0 = e^{-c|f|^2} g$ with $c = \frac{3q}{2(q-1)}$. Then $S_q^{g_0} \ge 0$, and:
+\begin{enumerate}
+  \item[(i)] At every degenerate plane $(x, E) \in \Zcal_q(g_0)$, we have $|f(x)| = 1$, $f^\top(x) = 0$, $\tr_E^g A = -q f(x)$, $|A_x(v,v)|^2 = k^2 |v|^4$ for all $v \in E$, and the partial Ricci contraction vanishes:
+  \[
+    \Ric_E^g(v, w) := \sum_{i=1}^q R_g(v, e_i, e_i, w) = 0 \qquad \text{for all } v, w \in E.
+  \]
+  \item[(ii)] If $[g]$ contains no metric with strictly positive $S_q$, then every obstruction probability measure $\mu$ for $g_0$ satisfies the barycenter and second-moment identities
+  \begin{equation}\label{eq:moments}
+    \int_{\Zcal_q(g_0)} f(x) \, d\mu = 0, \qquad \int_{\Zcal_q(g_0)} \Pi_{df_x(E)} \, d\mu = q \int_{\Zcal_q(g_0)} f(x) \otimes f(x) \, d\mu,
+  \end{equation}
+  where $\Pi_{df_x(E)}$ denotes orthogonal projection onto $df_x(E) \subset \R^N$. In particular, $0$ lies in the convex hull of $f(Z_q(g_0))$, and the boundary contact set in $M$ satisfies $\Hcal_g^q(\{x \in M : |f(x)| = 1\}) > 0$.
+\end{enumerate}
+\end{maintheorem}
+
+The paper is organized as follows. Section~\ref{sec:duality} proves Theorem~\ref{thm:duality} together with an elementary criterion for smooth submanifold exceptional sets of dimension $d < q$. Section~\ref{sec:hausdorff} establishes the monotonicity formula and proves Theorem~\ref{thm:hausdorff}. Section~\ref{sec:submanifolds} proves Theorem~\ref{thm:submanifold-class} and notes its specialization to the Liu--Qian three-torus metric. Section~\ref{sec:critical} proves Theorem~\ref{thm:critical-ball} and constructs the non-stationary gradient-balanced measure on the flat three-torus.
+
+\section{Linearization and dual obstruction measures}\label{sec:duality}
+
+We first record the exact conformal transformation law for $S_q$, from which the equivalence of global and infinitesimal conformal improvement follows directly, and then obtain the dual measure condition by Hahn--Banach separation.
+
+\begin{lemma}\label{lem:conformal-Sq}
+For any $\varphi \in C^\infty(M)$, let $\widehat{g} = e^{-2\varphi} g$. At every point $x \in M$ and every $E \in \Gr_q(T_x M)$,
+\begin{equation}\label{eq:conf-Sq}
+  e^{-2\varphi} S_q^{\widehat{g}}(E) = S_q^g(E) + (q - 1)\bigl(L_E^g \varphi - Q_E(\varphi)\bigr),
+\end{equation}
+where the quadratic gradient term
+\[
+  Q_E(\varphi) = \frac{q - 2}{2} |\nabla_E \varphi|^2 + \frac{q}{2} |\nabla_{E^\perp} \varphi|^2 \ge 0
+\]
+is nonnegative for every $2 \le q \le n$, with $\nabla_E \varphi$ and $\nabla_{E^\perp} \varphi$ denoting the orthogonal projections of $\nabla \varphi$ onto $E$ and $E^\perp$.
+\end{lemma}
+
+\begin{proof}
+Let $\{e_1, \dots, e_q\}$ be a $g$-orthonormal basis of $E$, extended normally at $x$. Under $\widehat{g} = e^{-2\varphi} g$, the Levi-Civita connection shifts by $B(X, Y) := \widehat{\nabla}_X Y - \nabla_X Y = -d\varphi(X) Y - d\varphi(Y) X + g(X, Y)\nabla \varphi$. Taking the inner product of $(\nabla_{e_i} B)(e_j, e_j) - (\nabla_{e_j} B)(e_i, e_j)$ and $B(e_i, B(e_j, e_j)) - B(e_j, B(e_i, e_j))$ with $e_i$ and scaling to the $\widehat{g}$-orthonormal basis $\{e^\varphi e_1, \dots, e^\varphi e_q\}$ yields the standard conformal sectional curvature formula
+\[
+  e^{-2\varphi} K_{\widehat{g}}(\spn\{e_i, e_j\}) = K_g(e_i, e_j) + \varphi_{ii} + \varphi_{jj} + \varphi_i^2 + \varphi_j^2 - |\nabla \varphi|^2,
+\]
+where $\varphi_i = d\varphi(e_i)$ and $\varphi_{ii} = \nabla_g^2 \varphi(e_i, e_i)$. Summing over all $1 \le i < j \le q$, each index $i \le q$ appears $q - 1$ times while $|\nabla \varphi|^2 = |\nabla_E \varphi|^2 + |\nabla_{E^\perp} \varphi|^2$ appears $q(q-1)/2$ times. Collecting terms yields $(q-1)L_E^g \varphi + (q-1)|\nabla_E \varphi|^2 - \frac{q(q-1)}{2}(|\nabla_E \varphi|^2 + |\nabla_{E^\perp} \varphi|^2)$, which simplifies to~\eqref{eq:conf-Sq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:duality}]
+The implication (c)$\Rightarrow$(a) is immediate. Assuming (a), evaluate~\eqref{eq:conf-Sq} on any $(x, E) \in \Zcal_q(g)$: since $S_q^g(E) = 0$ and $q - 1 \ge 1$, strict positivity of $S_q^{\widehat{g}}(E)$ implies $L_E^g \varphi(x) > Q_E(\varphi)(x) \ge 0$, proving (b).
+
+To see (b)$\Rightarrow$(c), if $\Zcal_q(g) = \varnothing$ we simply take $h \equiv 0$. Otherwise, compactness of $\Zcal_q(g) \subset \Gr_q(TM)$ produces an open neighborhood $U$ of $\Zcal_q(g)$ and a constant $\delta > 0$ such that $L_E^g h(x) \ge \delta$ for all $(x, E) \in U$. Setting $C = \max_{\Gr_q(TM)} Q_E(h) \ge 0$, equation~\eqref{eq:conf-Sq} gives on $U$
+\[
+  e^{-2\varepsilon h} S_q^{e^{-2\varepsilon h}g}(E) \ge (q - 1)\bigl(\varepsilon \delta - \varepsilon^2 C\bigr) > 0
+\]
+for all sufficiently small $\varepsilon > 0$. If the compact complement $\Gr_q(TM) \setminus U$ is nonempty, then $S_q^g$ has a strictly positive minimum on it while the $O(\varepsilon)$ perturbation in~\eqref{eq:conf-Sq} tends to zero uniformly. Hence $S_q^{e^{-2\varepsilon h}g} > 0$ everywhere for small $\varepsilon > 0$, proving (c).
+
+It remains to show that (b) is equivalent to (d). When $\Zcal_q(g) = \varnothing$, both (b) and (d) hold automatically. Assume therefore that $\Zcal := \Zcal_q(g)$ is nonempty; it is a compact metrizable Hausdorff space. In the real Banach space $C(\Zcal)$ equipped with the supremum norm, consider the linear subspace and nonempty open convex cone
+\[
+  V = \bigl\{(x, E) \mapsto L_E^g h(x) : h \in C^\infty(M)\bigr\}, \qquad P = \bigl\{\psi \in C(\Zcal) : \min_{\Zcal} \psi > 0\bigr\}.
+\]
+If (b) fails, then $V \cap P = \varnothing$, and because $P$ is open we also have $\overline{V} \cap P = \varnothing$ (no closed-range property is needed). By the Hahn--Banach separation theorem, there exist a nonzero continuous linear functional $\ell \in C(\Zcal)^*$ and a real number $a$ such that $\ell(v) \le a \le \ell(p)$ for all $v \in \overline{V}$ and $p \in P$. Scaling $v$ arbitrarily shows that $\ell|_{\overline{V}} = 0$ and $a \ge 0$; replacing $p$ by $\tau p$ and letting $\tau \downarrow 0$ gives $a = 0$. For any $\psi \ge 0$ in $C(\Zcal)$ and $\varepsilon > 0$, we have $\psi + \varepsilon \in P$, so continuity yields $\ell(\psi) \ge 0$. Applying positivity to $\|\psi\|_\infty \cdot 1 \pm \psi \ge 0$ gives $|\ell(\psi)| \le \|\psi\|_\infty \ell(1)$, so $\ell \ne 0$ implies $\ell(1) > 0$. By the Riesz--Markov--Kakutani representation theorem, $\ell / \ell(1)$ is represented by a Radon probability measure $\mu$ on $\Zcal$ satisfying~\eqref{eq:balanced}, contradicting (d). Conversely, if such a probability measure $\mu$ exists, then no function in $V$ can be strictly positive on $\Zcal$, so (b) fails.
+\end{proof}
+
+Before turning to general Hausdorff-measure bounds, we note an immediate geometric consequence of Theorem~\ref{thm:duality} for smooth low-dimensional exceptional sets (cf.~\cite[Section~3]{Bet14}).
+
+\begin{proposition}\label{prop:smooth-lowdim}
+Let $(M^n, g)$ be closed with $S_q^g \ge 0$. If $Z_q(g)$ is contained in a closed, boundaryless, smoothly embedded submanifold $\Sigma^d \subset M$ of dimension $d < q$, then there exists $h \in C^\infty(M)$ such that $S_q^{e^{-2\varepsilon h}g} > 0$ for all sufficiently small $\varepsilon > 0$.
+\end{proposition}
+
+\begin{proof}
+Inside a tubular neighborhood of $\Sigma$ (which exists globally regardless of orientability or connectedness of $\Sigma$), multiply $d_g(\cdot, \Sigma)^2/2$ by a smooth cutoff equal to $1$ near $\Sigma$ and extend by $0$ outside to obtain $h \in C^\infty(M)$. In normal coordinates along $\Sigma$, $h$ is half the squared norm of the normal coordinates, so $dh|_\Sigma = 0$ and $\nabla_g^2 h(v, v) = |\Pi_{N\Sigma} v|^2$ on $\Sigma$. Picking orthonormal bases $\{e_1, \dots, e_q\}$ of $E$ and $\{w_1, \dots, w_d\}$ of $T_x \Sigma$ at any $(x, E) \in \Zcal_q(g)$, we compute
+\[
+  L_E^g h(x) = \sum_{i=1}^q \bigl(1 - |\Pi_{T_x \Sigma} e_i|^2\bigr) = q - \sum_{a=1}^d |\Pi_E w_a|^2 \ge q - d > 0.
+\]
+Theorem~\ref{thm:duality} yields the conclusion.
+\end{proof}
+
+\section{Hausdorff measure obstruction}\label{sec:hausdorff}
+
+Proposition~\ref{prop:smooth-lowdim} relies on the smoothness of $\Sigma$ to build a global distance-squared function. To remove all smoothness assumptions and prove Theorem~\ref{thm:hausdorff}, we dualize the construction: given an obstruction measure $\mu$, we test~\eqref{eq:balanced} against local radial cutoffs around an arbitrary point $p \in M$ and derive a monotonicity inequality for the projected mass $\nu = \pi_\# \mu$ inside small metric balls.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hausdorff}]
+Suppose $[g]$ contains no metric with strictly positive $S_q$, and let $\mu$ be any Radon probability measure on $\Zcal_q(g)$ satisfying~\eqref{eq:balanced}, whose existence is guaranteed by Theorem~\ref{thm:duality}. Its pushforward $\nu = \pi_\# \mu$ is a Borel probability measure on $M$ with $\nu(Z_q(g)) = 1$.
+
+We fix a positive radius $r_0 < \inj(M, g)$. By compactness of the orthonormal frame bundle of $(M, g)$ (even when $M$ has finitely many connected components), shrinking $r_0$ if necessary ensures that in normal coordinates centered at any point $p \in M$, the metric and Christoffel symbols satisfy $g_{ij} = \delta_{ij} + O(r^2)$ and $\Gamma_{ij}^\ell = O(r)$ uniformly in $p$, where $r = d_g(p, \cdot)$. Since $r^2 = \sum (x^i)^2$, we have
+\[
+  \bigl(\nabla_g^2 (r^2/2)\bigr)_{ij} = \delta_{ij} - \sum_\ell \Gamma_{ij}^\ell x^\ell = g_{ij} + O(r^2)
+\]
+uniformly in $p$. By uniform equivalence of $g$ and $\delta$ on $B_{r_0}(p)$, there exists a constant $C_1 \ge 0$ depending only on $(M, g)$ and $q$ such that
+\[
+  L_E^g(r^2/2)(x) \ge q - C_1 r(x)^2
+\]
+for every $p \in M$, every $x \in B_{r_0}(p)$, and every $E \in \Gr_q(T_x M)$ (including $x = p$, where equality holds).
+
+We choose a smooth nonincreasing cutoff function $\chi \colon [0, \infty) \to [0, 1]$ such that $\chi \equiv 1$ on $[0, 1/2]$ and $\chi \equiv 0$ on $[1, \infty)$. Given $p \in M$ and $s \in (0, r_0)$, we define $h_s \in C^\infty(M)$ on the connected component of $p$ by
+\[
+  h_s(x) = \int_0^{r(x)} u \, \chi(u/s) \, du,
+\]
+and by the constant value $\int_0^s u \, \chi(u/s) \, du$ on any other connected component of $M$. Near $p$ ($r < s/2$), we have $h_s = r^2/2$; for $r \ge s$, $h_s$ is locally constant, including across the cut locus of $p$. Hence $h_s \in C^\infty(M)$ is a valid test function in~\eqref{eq:balanced}.
+
+On $0 < r < s$, differentiating $h_s$ as a function of $\rho = r^2/2$ yields
+\[
+  L_E^g h_s(x) = \chi(r/s) L_E^g(r^2/2)(x) + \frac{r}{s}\chi'(r/s)|\nabla_E r|^2.
+\]
+Since $\chi \ge 0$, $\chi' \le 0$, and $|\nabla_E r|^2 \le |\nabla r|^2 = 1$, we obtain the pointwise lower bound
+\begin{equation}\label{eq:radial-lower}
+  L_E^g h_s(x) \ge (q - C_1 s^2)\chi(r/s) + \frac{r}{s}\chi'(r/s)
+\end{equation}
+for every $(x, E) \in \Gr_q(TM)$: indeed, on $0 < r < s$ this follows from $r < s$; at $x = p$ ($r = 0$), the left-hand side equals $q \ge q - C_1 s^2$ while the second term vanishes; and on $\{r \ge s\}$ (as well as other components of $M$), both sides vanish identically. Thus~\eqref{eq:radial-lower} holds everywhere without assuming anything about atoms or spheres for $\nu$.
+
+We set $I(s) = \int_M \chi(r(x)/s) \, d\nu(x)$ for $s \in (0, r_0)$. On any compact subinterval $[a, b] \subset (0, r_0)$, because $\supp(\chi') \subset [1/2, 1]$ and $b < r_0 < \inj(M, g)$, the function $s \mapsto \chi(r(x)/s)$ is locally constant near $r = 0$ and near the cut locus, with uniformly bounded derivative $|\partial_s \chi(r/s)| \le \max|\chi'|/a$. Differentiating under the finite integral gives
+\[
+  s I'(s) = -\int_M \frac{r}{s} \chi'(r/s) \, d\nu.
+\]
+Integrating~\eqref{eq:radial-lower} with respect to $\mu$, the left-hand side vanishes by~\eqref{eq:balanced}, while the right-hand side depends only on $x$ and therefore passes to $\nu$. This yields $0 \ge (q - C_1 s^2) I(s) - s I'(s)$, whence
+\[
+  \frac{d}{ds}\left(e^{C_1 s^2/2} \frac{I(s)}{s^q}\right)
+  = \frac{e^{C_1 s^2/2}}{s^{q+1}}\bigl[s I'(s) - (q - C_1 s^2) I(s)\bigr] \ge 0
+\]
+for all $s \in (0, r_0)$, without ever dividing by $I(s)$.
+
+We now fix $s_0 = r_0/2$ and $s_* = s_0/2$. For any $0 < \rho < s_*$, we have $2\rho < s_0$ and $\mathbf{1}_{B_\rho(p)} \le \chi(r/(2\rho))$. Using $e^{C_1(2\rho)^2/2} \ge 1$, monotonicity, and $I(s_0) \le 1$, we obtain
+\[
+  \nu\bigl(B_\rho(p)\bigr) \le I(2\rho) \le e^{C_1 s_0^2/2} \left(\frac{2\rho}{s_0}\right)^q = C \rho^q,
+\]
+with $C = 2^q e^{C_1 s_0^2/2} s_0^{-q}$, establishing~\eqref{eq:ball-growth}.
+
+Finally, let $\{U_i\}$ be any countable cover of $Z_q(g)$ by nonempty sets of diameters $d_i < s_*/2$ (for disconnected $M$, taking $d_g = \infty$ between distinct components ensures each $U_i$ lies in a single component). If $d_i = 0$, then $U_i = \{p_i\}$ is a singleton and~\eqref{eq:ball-growth} gives $\nu(\{p_i\}) \le C \rho^q \to 0$. If $0 < d_i < s_*/2$, pick any $p_i \in U_i$; then $U_i \subset B_{2 d_i}(p_i)$ with $2 d_i < s_*$. Bounding the probability mass of $Z_q(g)$ by these Borel balls and singletons avoids any measurability assumption on $U_i$ and gives
+\[
+  1 = \nu\bigl(Z_q(g)\bigr) \le \sum_{d_i > 0} \nu\bigl(B_{2 d_i}(p_i)\bigr) \le C 2^q \sum_i d_i^q.
+\]
+Taking the infimum over covers and letting the maximum diameter tend to zero yields $\Hcal_g^q(Z_q(g)) > 0$. The final assertion follows by contraposition together with Theorem~\ref{thm:duality}.
+\end{proof}
+
+\section{Classification on finite unions of closed \texorpdfstring{$q$}{q}-submanifolds}\label{sec:submanifolds}
+
+In this section we prove Theorem~\ref{thm:submanifold-class}. Throughout, for a smoothly embedded submanifold $\Sigma \subset M$, we use the second fundamental form convention $\II_\Sigma^M(X, Y) = (\nabla_X^M Y)^\perp$ and mean curvature vector $H_\Sigma = \tr_\Sigma \II_\Sigma^M$, so that the trace of the ambient Hessian along $T_x \Sigma$ satisfies the Gauss identity
+\begin{equation}\label{eq:submfd-hess}
+  L_{T_x \Sigma}^g h = \Delta_\Sigma (h|_\Sigma) - \ip{H_\Sigma}{\nabla h}
+\end{equation}
+for every $h \in C^\infty(M)$, where $\Delta_\Sigma = \tr_\Sigma \nabla_\Sigma^2$. Note that when $q = n$, each $\Sigma_i$ is a connected component of $M$ with $H_{\Sigma_i} \equiv 0$ and empty pairwise intersections, recovering the classical statement for nonnegative scalar curvature.
+
+\begin{proof}[Proof of Theorem~\ref{thm:submanifold-class}]
+By Theorem~\ref{thm:duality}, $[g]$ fails to contain a metric with $S_q > 0$ if and only if there exists a Radon probability measure $\mu$ on $\Zcal_q(g)$ satisfying~\eqref{eq:balanced}. We first verify the converse direction: if $i \in I$, then $\iota_i(\Sigma_i) \subset \Zcal_q(g)$ and $H_{\Sigma_i} \equiv 0$, so~\eqref{eq:submfd-hess} reduces to $L_{T_x \Sigma_i}^g h = \Delta_{\Sigma_i}(h|_{\Sigma_i})$, whose integral over the closed manifold $\Sigma_i$ vanishes by the divergence theorem (without requiring orientability). Thus every convex combination~\eqref{eq:simplex} is a valid obstruction probability measure satisfying~\eqref{eq:balanced}, ruling out conformal improvement whenever $I \ne \varnothing$.
+
+Conversely, suppose $\mu$ is any Radon probability measure on $\Zcal_q(g)$ satisfying~\eqref{eq:balanced}, and let $\nu = \pi_\# \mu$. We set $P = \bigcup_{1 \le i < j \le \ell} (\Sigma_i \cap \Sigma_j)$ and $\Sigma_i^\circ = \Sigma_i \setminus P$, so that $P$ is finite and $\Sigma_1^\circ, \dots, \Sigma_\ell^\circ$ are pairwise disjoint. We determine $\mu$ in five steps, directly from~\eqref{eq:balanced} without assuming varifold stationarity.
+
+\smallskip
+\noindent\textit{Step 1: $\nu$ has no atoms, hence $\nu(P) = 0$.}
+This already follows from~\eqref{eq:ball-growth}, and also has a three-line direct proof: for any $p \in M$ and smooth cutoff $\chi$ equal to $1$ on $[0, 1/2]$ and $0$ on $[1, \infty)$, let $h_\delta = \frac{1}{2} r^2 \chi(r/\delta)$ for small $\delta > 0$, extended by $0$ outside $B_\delta(p)$. In normal coordinates $h_\delta(x) = \delta^2 \psi(x/\delta)$ with $\psi(y) = \frac{1}{2}|y|^2 \chi(|y|) \in C_c^\infty(\R^n)$, so its first derivatives are $O(\delta)$, its second derivatives and $|L_E^g h_\delta|$ are uniformly bounded, $L_E^g h_\delta(p) = q$, and $L_E^g h_\delta(x) \to 0$ pointwise for every $x \ne p$. Dominated convergence in~\eqref{eq:balanced} gives $0 = \lim_{\delta \downarrow 0} \int L_E^g h_\delta \, d\mu = q \nu(\{p\})$, so $\nu(\{p\}) = 0$ and therefore $\nu(P) = 0$.
+
+\smallskip
+\noindent\textit{Step 2: Support on the tangent planes of $\Sigma_i^\circ$.}
+Given $x_0 \in \Sigma_i^\circ$, we choose a small tubular coordinate neighborhood $U$ of $x_0$ inside a global embedded tubular neighborhood of the closed embedded submanifold $\Sigma_i$ such that $U$ is disjoint from $\bigcup_{j \ne i} \Sigma_j$. Then $Z_q(g) \cap U \subset \Sigma_i \cap U$, and the squared distance $d_g(\cdot, \Sigma_i)^2$ is smooth on $U$ and agrees with the squared normal coordinate $|z|^2$. Picking a nonnegative cutoff $\zeta \in C_c^\infty(U)$ equal to $1$ near $x_0$ and setting $h = \frac{1}{2}\zeta \, d_g(\cdot, \Sigma_i)^2$ (extended by $0$ outside $U$), we have $L_E^g h(x) = \zeta(x) \sum_{a=1}^q |\Pi_{N_x \Sigma_i} e_a|^2 \ge 0$ for $x \in \Sigma_i \cap U$ and $L_E^g h = 0$ on $Z_q(g) \setminus U$. Since $\int L_E^g h \, d\mu = 0$, we obtain $E \subset T_x \Sigma_i$---and hence $E = T_x \Sigma_i$, by equality of dimensions---for $\mu$-almost every $(x, E)$ over $\{\zeta = 1\}$. Covering $\Sigma_i^\circ$ by countably many such neighborhoods and using $\nu(P) = 0$ gives
+\begin{equation}\label{eq:mu-decomp}
+  \mu = \sum_{i=1}^\ell (\iota_i)_\# \nu_i, \qquad \nu_i := \nu|_{\Sigma_i^\circ},
+\end{equation}
+where each $\nu_i$ is viewed as a finite Borel measure on $\Sigma_i^\circ$ (extended by $0$ on $P$).
+
+\smallskip
+\noindent\textit{Step 3: Smooth nonnegative harmonic density on $\Sigma_i^\circ$.}
+For any $i$ and any $\phi \in C_c^\infty(\Sigma_i^\circ)$, because $\supp(\phi)$ is compact and disjoint from $\bigcup_{j \ne i} \Sigma_j$, we may extend $\phi$ to be constant along normal geodesics inside a sufficiently thin tube around $\supp(\phi)$, multiply by a normal cutoff equal to $1$ near $\Sigma_i$, and extend by $0$ outside to obtain $h \in C^\infty(M)$ supported away from $\bigcup_{j \ne i} \Sigma_j$ with $h|_{\Sigma_i} = \phi$ and $\nabla^\perp h|_{\Sigma_i} = 0$. Substituting into~\eqref{eq:balanced}, \eqref{eq:submfd-hess}, and~\eqref{eq:mu-decomp} yields
+\[
+  \int_{\Sigma_i^\circ} \Delta_{\Sigma_i} \phi \, d\nu_i = 0 \qquad \text{for every } \phi \in C_c^\infty(\Sigma_i^\circ).
+\]
+Because $\Delta_{\Sigma_i}$ is formally self-adjoint with respect to $dV_{\Sigma_i}$ and smoothly elliptic in local coordinates, interior elliptic regularity (Weyl's lemma) gives $\nu_i = w \, dV_{\Sigma_i}$ for a smooth nonnegative harmonic function $w \in C^\infty(\Sigma_i^\circ)$.
+
+\smallskip
+\noindent\textit{Step 4: Constancy of $w$ via logarithmic capacity cutoffs.}
+Let $\eta \in C_c^\infty(\Sigma_i^\circ)$ satisfy $0 \le \eta \le 1$. Since $\supp(\eta)$ is compact in $\Sigma_i^\circ$ and $w \ge 0$ is smooth there, the test function $\eta^2 / (1 + w)$ belongs to $C_c^\infty(\Sigma_i^\circ)$ without any integrability assumption on $w$ near $P$. Setting $v = \log(1 + w)$ (so $\nabla v = \nabla w / (1 + w)$) and integrating by parts against $\Delta_{\Sigma_i} w = 0$ on $\Sigma_i^\circ$ gives
+\[
+  0 = \int_{\Sigma_i^\circ} \frac{\eta^2}{1 + w} \Delta_{\Sigma_i} w \, dV_{\Sigma_i}
+    = -\int_{\Sigma_i^\circ} \left(\frac{2\eta \ip{\nabla \eta}{\nabla w}}{1 + w} - \frac{\eta^2 |\nabla w|^2}{(1 + w)^2}\right) dV_{\Sigma_i}.
+\]
+Rearranging and applying Cauchy--Schwarz yields
+\begin{equation}\label{eq:caccioppoli-log}
+  \int_{\Sigma_i^\circ} \eta^2 |\nabla v|^2 \, dV_{\Sigma_i}
+  = 2 \int_{\Sigma_i^\circ} \eta \ip{\nabla v}{\nabla \eta} \, dV_{\Sigma_i},
+  \qquad \text{whence} \qquad
+  \int_{\Sigma_i^\circ} \eta^2 |\nabla v|^2 \, dV_{\Sigma_i} \le 4 \int_{\Sigma_i^\circ} |\nabla \eta|^2 \, dV_{\Sigma_i}.
+\end{equation}
+
+If $\Sigma_i \cap P = \varnothing$, taking $\eta \equiv 1$ immediately yields $\nabla v \equiv 0$. Otherwise, we choose pairwise disjoint intrinsic normal balls around the finitely many points of $\Sigma_i \cap P$, let $r$ be the intrinsic distance to each center, and fix a smooth $\psi \colon \R \to [0, 1]$ with $\psi \equiv 0$ on $(-\infty, 0]$ and $\psi \equiv 1$ on $[1, \infty)$. For sufficiently small $\varepsilon \in (0, 1)$, define $\eta_\varepsilon \in C_c^\infty(\Sigma_i^\circ)$ inside each ball by
+\[
+  \eta_\varepsilon = \psi\!\left(\frac{\log(r/\varepsilon^2)}{\log(1/\varepsilon)}\right) \quad (r > 0),
+\]
+extended smoothly by $0$ on $r \le \varepsilon^2$ and by $1$ on $r \ge \varepsilon$ and outside the balls. On the transition annulus $\varepsilon^2 < r < \varepsilon$, we have $|\nabla \eta_\varepsilon| \le C / (r \log(1/\varepsilon))$, so polar coordinates on $\Sigma_i$ give
+\[
+  \int_{\Sigma_i^\circ} |\nabla \eta_\varepsilon|^2 \, dV_{\Sigma_i}
+  \le \frac{C'}{\log^2(1/\varepsilon)} \int_{\varepsilon^2}^\varepsilon r^{q - 3} \, dr \longrightarrow 0
+  \qquad (\varepsilon \downarrow 0),
+\]
+as the right-hand side is $O(1/\log(1/\varepsilon))$ for $q = 2$ and $O(\varepsilon^{q-2}/\log^2(1/\varepsilon))$ for $q > 2$. Since $\eta_\varepsilon \equiv 1$ on every compact subset of $\Sigma_i^\circ$ for small $\varepsilon$, \eqref{eq:caccioppoli-log} gives $\nabla v \equiv 0$ on $\Sigma_i^\circ$. Because $q \ge 2$ and $\Sigma_i$ is connected, removing the finite set $\Sigma_i \cap P$ leaves $\Sigma_i^\circ$ connected, so $w \equiv c_i \ge 0$ is constant on $\Sigma_i^\circ$. Since both $\nu(P) = 0$ and $dV_{\Sigma_i}(P) = 0$, $\nu_i = c_i \, dV_{\Sigma_i}$ extends to all of $\Sigma_i$.
+
+\smallskip
+\noindent\textit{Step 5: Degeneracy, minimality, and uniqueness of weights.}
+Suppose $c_i > 0$. For any $x \in \Sigma_i$ (including $x \in P$) and any open neighborhood $U \subset \Gr_q(TM)$ of $(x, T_x \Sigma_i)$, the preimage $\iota_i^{-1}(U)$ is a nonempty open subset of $\Sigma_i$, so $\iota_i^{-1}(U) \setminus P$ has positive $q$-volume and hence $\mu(U) > 0$. Therefore $\iota_i(\Sigma_i) \subset \supp \mu \subset \Zcal_q(g)$, which implies $S_q^g(T_x \Sigma_i) = 0$ everywhere on $\Sigma_i$.
+
+Next, let $Y$ be any smooth compactly supported normal vector field along $\Sigma_i^\circ$. In normal exponential coordinates around $\Sigma_i$, set $h(\exp_x^\perp z) = \eta_0(|z|/\delta)\ip{Y(x)}{z}$ with $\delta > 0$ small enough that the support lies inside the global tubular neighborhood and avoids $\bigcup_{j \ne i} \Sigma_j$, where $\eta_0 \equiv 1$ near $0$. Then $h|_{\Sigma_i} = 0$ and $\nabla h|_{\Sigma_i} = Y$. Inserting $h$ into~\eqref{eq:balanced}, \eqref{eq:submfd-hess}, and~\eqref{eq:mu-decomp} yields
+\[
+  0 = -c_i \int_{\Sigma_i^\circ} \ip{H_{\Sigma_i}}{Y} \, dV_{\Sigma_i}.
+\]
+Because $c_i > 0$ and $Y$ is arbitrary, $H_{\Sigma_i} = 0$ on $\Sigma_i^\circ$, and hence everywhere on $\Sigma_i$ by continuity. Thus $c_i > 0$ implies $i \in I$, giving~\eqref{eq:simplex} with $a_i = c_i \Vol(\Sigma_i)$. Finally, because the sets $\Sigma_i^\circ$ are pairwise disjoint and $dV_{\Sigma_i}(P) = 0$, each weight is uniquely recovered as $a_i = \nu(\Sigma_i^\circ)$.
+\end{proof}
+
+\begin{example}[The Liu--Qian three-torus metric]
+In~\cite[Theorem~B]{LQ26}, Liu and Qian construct a real-analytic metric of nonnegative sectional curvature on $L(5,2) \times S^3$ whose zero-curvature $2$-planes are precisely the tangent planes of three embedded totally geodesic flat $2$-tori with finite pairwise intersections. By Theorem~\ref{thm:submanifold-class}, each torus individually prevents conformal improvement, and the space of all obstruction probability measures in~\eqref{eq:balanced} is the closed triangle spanned by the normalized area measures lifted to the tangent planes of the three tori.
+\end{example}
+
+\section{Critical ball immersions and non-stationary balanced measures}\label{sec:critical}
+
+We conclude by applying Theorems~\ref{thm:duality} and~\ref{thm:hausdorff} to critical Euclidean-ball immersions (Theorem~\ref{thm:critical-ball}), and by clarifying the distinction between gradient-balanced measures and stationary varifolds.
+
+\subsection{Proof of Theorem~\ref{thm:critical-ball}}
+
+Let $f \colon M^n \looparrowright \overline{B}^N(1) \subset \R^N$ be a smooth immersion of a closed manifold with $k^2 = \max_{x,\,|v|_g=1}|A_x(v,v)|^2 = \frac{3q}{q+2}$ ($2 \le q \le n$), and set $r = |f|$, $\rho = r^2/2$, $t = |f^\top| = |\nabla \rho|$, $c = \frac{3q}{2(q-1)}$, and $g_0 = e^{-c r^2} g = e^{-2 c \rho} g$.
+
+\begin{lemma}[Critical immersion decomposition]\label{lem:critical-decomp}
+Under the hypotheses of Theorem~\ref{thm:critical-ball}, $S_q^{g_0} \ge 0$ everywhere. Moreover, every $(x, E) \in \Zcal_q(g_0)$ satisfies
+\begin{equation}\label{eq:critical-eq}
+  r(x) = 1, \qquad t(x) = 0, \qquad T := \tr_E^g A = -q f(x), \qquad |A_x(v, v)|^2 = k^2 |v|^4 \quad (v \in E).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $df(\nabla \rho) = f^\top$ and $\nabla^2 \rho = g + \ip{f}{A} \ge -(k - 1) g$ (note $k > 1$ since $q \ge 2$), integrating twice along the unit-speed geodesic starting in direction $\nabla \rho / t$ up to length $s = t/(k-1)$ on closed $M$ yields $t^2 \le (k - 1)(1 - r^2)$, which also holds trivially when $t = 0$.
+
+For any $E \in \Gr_q(T_x M)$ with $g$-orthonormal basis $\{e_1, \dots, e_q\}$, let $\mathcal{A}_E$ denote the uniform average of $|A(v, v)|^2$ over the unit sphere $S(E)$. By reflection symmetry odd moments vanish, a $45^\circ$ rotation in $(v_1, v_2)$ gives $\mathbb{E}[v_1^4] = 3 \mathbb{E}[v_1^2 v_2^2]$, and expanding $(\sum v_i^2)^2 = 1$ yields $\mathbb{E}[v_1^2 v_2^2] = 1/(q(q+2))$. Expanding $|A(v,v)|^2$ and combining with the Gauss equation $2 S_q^g(E) = |T|^2 - \sum_{i,j \le q} |A(e_i, e_j)|^2$ gives
+\[
+  q(q+2)\mathcal{A}_E = |T|^2 + 2 \sum_{i,j \le q} |A(e_i, e_j)|^2, \qquad S_q^g(E) = \frac{3}{4}|T|^2 - J \mathcal{A}_E, \qquad J := \frac{q(q+2)}{4}.
+\]
+Applying Lemma~\ref{lem:conformal-Sq} to $\varphi = c \rho$ with $L_E^g \rho = q + \ip{f^\perp}{T}$, writing $t_E = |\Pi_{df(E)} f|$, and completing the square in $T$ yields
+\begin{align*}
+  e^{-c r^2} S_q^{g_0}(E)
+  &= J(k^2 - \mathcal{A}_E) + \frac{3}{4}|T + q f^\perp|^2 + (q - 1) c^2 t_E^2 \\
+  &\quad + \frac{3 q^2}{4}(1 - r^2) - \frac{3 q^2 (q + 2)}{8(q - 1)} t^2.
+\end{align*}
+Because $\frac{3q^2}{4} = \frac{3q^2(q+2)}{8(q-1)}(k^2 - 1)$ and $t^2 \le (k - 1)(1 - r^2)$, the last line is at least $\frac{3q^2(q+2)}{8(q-1)}(k^2 - k)(1 - r^2) \ge 0$, with strict coefficient $k^2 - k > 0$ since $k > 1$. Hence $S_q^{g_0} \ge 0$. If $S_q^{g_0}(E) = 0$, every nonnegative term must vanish, giving $r = 1$, $t = 0$, $T = -q f$, and $\mathcal{A}_E = k^2$; continuity of $k^2 - |A(v,v)|^2 \ge 0$ on $S(E)$ then gives $|A(v,v)|^2 = k^2 |v|^4$ for all $v \in E$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical-ball}]
+Lemma~\ref{lem:critical-decomp} establishes $S_q^{g_0} \ge 0$ and the first four properties in~(i). For the partial Ricci contraction at $(x, E) \in \Zcal_q(g_0)$, observe that $\rho \le 1/2$ attains a global maximum $\rho(x) = 1/2$, so $\nabla^2 \rho_x \le 0$ on $T_x M$. Since $\tr_E(\nabla^2 \rho_x) = q + \ip{f}{T} = q(1 - r^2) = 0$, the negative semidefinite form $\nabla^2 \rho_x$ vanishes identically on $E$, giving
+\[
+  \ip{f}{A(v, v)} = -|v|^2 \qquad \text{and} \qquad \ip{T}{A(v, v)} = q |v|^2 \qquad (v \in E).
+\]
+Taking the Euclidean Laplacian $\Delta_v$ on $(E, g_x)$ of the identity $|A(v, v)|^2 = k^2 |v|^4$ (using $\partial_i A(v, v) = 2 A(v, e_i)$ and $\partial_i^2 A(v, v) = 2 A(e_i, e_i)$) yields
+\[
+  8 \sum_{i=1}^q |A(v, e_i)|^2 + 4 \ip{A(v, v)}{T} = \Delta_v\bigl(k^2 |v|^4\bigr) = 4(q + 2) k^2 |v|^2 = 12 q |v|^2.
+\]
+Substituting $\ip{A(v,v)}{T} = q|v|^2$ yields $\sum_{i=1}^q |A(v, e_i)|^2 = q|v|^2$. By the Gauss equation, $\Ric_E^g(v, v) = \ip{A(v, v)}{T} - \sum_{i=1}^q |A(v, e_i)|^2 = 0$ for every $v \in E$, and polarization gives $\Ric_E^g(v, w) = 0$ for all $v, w \in E$. (In particular, for $q = 3$, the restriction $R_g|_{E^4}$ vanishes; putting $B(v, w) = A(v, w) + g(v, w) f$ yields $\tr_E B = 0$ and $|B(v, v)|^2 = \frac{2(q-1)}{q+2}|v|^4$, matching~\cite{Ito88}.)
+
+For~(ii), suppose $[g] = [g_0]$ contains no metric with $S_q > 0$, and let $\mu$ be any obstruction probability measure for $g_0$ given by Theorem~\ref{thm:duality}. Writing $g_0 = e^{2\psi} g$ with $\psi = -c r^2/2$, property~\eqref{eq:critical-eq} shows that at every $(x, E) \in \Zcal_q(g_0)$ we have $\psi(x) = -c/2$ and $d\psi(x) = 0$. The conformal connection formula $\nabla^{g_0}_X Y = \nabla^g_X Y + d\psi(X) Y + d\psi(Y) X - g(X, Y) \nabla^g \psi$ therefore shows that $\nabla^{g_0} = \nabla^g$ pointwise at $x$, so $(\nabla^{g_0})^2 h = (\nabla^g)^2 h$ at $x$. Because $g_0 = e^{-c} g$ at $r = 1$, a $g_0$-orthonormal basis of $E$ is $\{e^{c/2} e_i\}$, whence
+\[
+  L_E^{g_0} h(x) = e^{c} L_E^g h(x) \qquad \text{for all } (x, E) \in \Zcal_q(g_0) \text{ and } h \in C^\infty(M).
+\]
+Dividing~\eqref{eq:balanced} by the positive constant $e^c$ gives $\int_{\Zcal_q(g_0)} L_E^g h \, d\mu = 0$ for all $h \in C^\infty(M)$.
+
+For any fixed vector $a \in \R^N$, let $h_a = \ip{f}{a}$. By the Gauss formula and~\eqref{eq:critical-eq}, $L_E^g h_a = \ip{T}{a} = -q h_a$ on $\Zcal_q(g_0)$, so integrating gives $\ip{\int f \, d\mu}{a} = 0$ for every $a \in \R^N$, proving the first identity in~\eqref{eq:moments}. Similarly,
+\[
+  L_E^g(h_a^2/2) = \sum_{i=1}^q \bigl(dh_a(e_i)\bigr)^2 + h_a L_E^g h_a = |\Pi_{df(E)} a|^2 - q \ip{f}{a}^2.
+\]
+Integrating shows that the two symmetric operators in~\eqref{eq:moments} have identical quadratic forms, so polarization yields the second identity in~\eqref{eq:moments}. Because $f(Z_q(g_0))$ is compact, its convex hull in $\R^N$ is closed and contains the barycenter $0$. (Equivalently, if $f(Z_q(g_0))$ lay in an open half-space $\{\ip{\cdot}{a} > 0\}$, then $L_E^{g_0}(-h_a) = e^c q h_a > 0$ on $\Zcal_q(g_0)$, allowing conformal improvement.)
+
+Finally, since $Z_q(g_0) \subset \{x \in M : |f(x)| = 1\}$, Theorem~\ref{thm:hausdorff} applied to $g_0$ gives $\Hcal_{g_0}^q(\{|f| = 1\}) \ge \Hcal_{g_0}^q(Z_q(g_0)) > 0$. Because $e^{-c} g \le g_0 \le g$, the metrics $g$ and $g_0$ are bi-Lipschitz equivalent, so $\Hcal_g^q(\{|f| = 1\}) > 0$.
+\end{proof}
+
+\begin{remark}
+The non-improvability hypothesis in Theorem~\ref{thm:critical-ball}(ii) cannot be dropped: a concentric round sphere $S^n(1/k) \subset \overline{B}^{n+1}(1)$ attains $k^2 = \frac{3q}{q+2}$ (since $k > 1 \implies 1/k < 1$), yet misses the boundary sphere completely and already has constant positive sectional curvature $k^2 > 0$.
+\end{remark}
+
+\subsection{A gradient-balanced measure that is not stationary}
+
+Condition~\eqref{eq:balanced} vanishes on gradient fields $X = \nabla h$, which is precisely what is needed for the radial monotonicity argument of Theorem~\ref{thm:hausdorff}, but does not in general make $\mu$ a stationary $q$-varifold (cf.~\cite{Whi09}).
+
+\begin{proposition}\label{prop:T3-counterexample}
+On the flat three-torus $\T^3 = (\R / 2\pi \Z)^3$ with normalized volume measure $dV$ and $q = 2$, there exists a Radon probability measure $\mu$ supported on $\Zcal_2(g) = \Gr_2(T\T^3)$ satisfying~\eqref{eq:balanced} whose first variation as a $2$-varifold is nonzero.
+\end{proposition}
+
+\begin{proof}
+Every $2$-plane on flat $\T^3$ has zero sectional curvature. We fix $a \in (0, 1)$, set $E_\pm = \spn\bigl\{e_3,\, (e_1 \pm e_2)/\sqrt{2}\bigr\}$, and define $\mu$ by placing weights $(1 \pm a \cos x_1)/2$ on $E_\pm$ over each point $x = (x_1, x_2, x_3) \in \T^3$, with base measure $dV$. For any $h \in C^\infty(\T^3)$,
+\[
+  \int_{\Gr_2(T\T^3)} L_E^g h \, d\mu
+  = \int_{\T^3} \left(h_{33} + \frac{1}{2} h_{11} + \frac{1}{2} h_{22} + a \cos x_1 \, h_{12}\right) dV = 0,
+\]
+since the last term integrates to zero in $x_2$ by periodicity and the remaining terms vanish by periodicity in $x_1, x_2, x_3$. However, for the divergence-free non-gradient vector field $X = \sin x_1 \, e_2$, we have $\diver_{E_\pm} X = \pm \frac{1}{2} \cos x_1$, whence
+\[
+  \delta \mu(X) = \int \diver_E X \, d\mu = \frac{a}{2} \int_{\T^3} \cos^2 x_1 \, dV = \frac{a}{4} > 0. \qedhere
+\]
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bet14}
+R.~G. Bettiol, \emph{Positive biorthogonal curvature on $S^2 \times S^2$}, Proc. Amer. Math. Soc. \textbf{142} (2014), 4341--4353.
+
+\bibitem{BSW21}
+M.~Burkemper, C.~Searle, and M.~Walsh, \emph{Positive $(p, n)$-intermediate scalar curvature and cobordism}, preprint, arXiv:2110.12069, 2021.
+
+\bibitem{CL26}
+O.~Chodosh and C.~Li, \emph{Immersions with small normal curvature}, preprint, arXiv:2602.15728, 2026.
+
+\bibitem{HL12}
+F.~R. Harvey and H.~B. Lawson~Jr., \emph{Geometric plurisubharmonicity and convexity: an introduction}, Adv. Math. \textbf{230} (2012), 2428--2456.
+
+\bibitem{Ito88}
+T.~Itoh, \emph{Isotropic minimal submanifolds in a space form}, Tsukuba J. Math. \textbf{12} (1988), 497--505.
+
+\bibitem{LQ26}
+Y.~Liu and Q.~Qian, \emph{Almost positive sectional curvature with a two-dimensional exceptional set}, preprint, arXiv:2612.38477, 2026.
+
+\bibitem{Pet23}
+A.~Petrunin, \emph{Gromov's tori are optimal}, preprint, arXiv:2304.00886, 2023.
+
+\bibitem{Str87}
+M.~Strake, \emph{Curvature increasing metric variations}, Math. Ann. \textbf{276} (1987), 633--641.
+
+\bibitem{Whi09}
+B.~White, \emph{Which ambient spaces admit isoperimetric inequalities for submanifolds?}, J. Differential Geom. \textbf{83} (2009), 213--228.
+
+\end{thebibliography}
+
+\end{document}

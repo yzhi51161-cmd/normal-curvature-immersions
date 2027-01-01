@@ -1,0 +1,401 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!45!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Xcal}{\mathcal{X}}
+
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\Deck}{Deck}
+
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\title[Partial scalar curvature comparison and critical rigidity]{Conformal comparison for partial scalar curvature and critical normal curvature rigidity}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $f \colon M^n \looparrowright \overline{B}_R(o) \subset (\overline{M}^N, \bar{g})$ be a smooth immersion of a closed manifold into a geodesic ball of radius $R > 0$ in a space form of constant curvature $K$ or, more generally, a normal geodesic ball with radial sectional curvature bounded above by $b$ and ambient $q$-dimensional partial scalar curvature bounded below. For each integer $2 \le q \le n$, let $S_q(E) = \sum_{1 \le i < j \le q} K(e_i, e_j)$ denote the partial scalar curvature of a $q$-dimensional tangent subspace $E$, and let $k = \max_{x,\,|v|_g = 1}|A_x(v, v)|$ be the maximal normal curvature. We prove a unified conformal comparison theorem in arbitrary codimension showing that in constant curvature $K$, the threshold $(k^2 + K) s_K(R)^2 \le \frac{3q}{q+2}$ ensures that an explicit radial conformal metric $\widetilde{g} = e^{-2 c_* u(r)} g$ satisfies $S_q^{\widetilde{g}} \ge 0$, with strict positivity under strict inequality. Specializing to $n = 4$ and $q = 3$ in the Euclidean unit ball resolves the four-dimensional version of Chodosh and Li's Conjecture~18: whenever $k^2 < 9/5$, the induced metric is conformally equivalent to a metric whose ordered Ricci eigenvalues satisfy $\lambda_4 < \lambda_1 + \lambda_2 + \lambda_3$. We also record quantitative remainder estimates, global criticality for $q = n$, and sharpness of the unified constant $\frac{3q}{q+2}$ via Gromov's flat tori. Finally, at the critical sectional threshold $k \le \sqrt{3/2}$ in the Euclidean unit ball, we classify completely all closed connected $(m+1)$-manifolds ($m \ge 2$) with infinite fundamental group and their immersions in arbitrary codimension, showing that every such immersion is a $j$-fold covering ($j \ge 1$) of an explicit embedding into $\Sph^{2m+3}(1) \subset \R^{2m+4}$ (with $j = 2$ recovering the Chodosh--Li immersion of $\Sph^m \times \Sph^1$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Gromov's problem on immersions with small normal curvature asks how tightly a closed manifold $M^n$ must bend to fit inside a bounded ball in Euclidean space or in a Riemannian ambient manifold. Let $f \colon M^n \looparrowright (\overline{M}^N, \bar{g})$ be a smooth immersion of a nonempty closed smooth manifold with induced metric $g = f^* \bar{g}$ and second fundamental form $A(X, Y) = (\bar{\nabla}_{df(X)} df(Y))^\perp$, and set
+\[
+  k(f) = \max_{x \in M,\ |v|_g = 1} |A_x(v, v)|.
+\]
+For an integer $2 \le q \le n$ and a $q$-dimensional subspace $E \subset T_x M$ with $g$-orthonormal basis $\{e_1, \dots, e_q\}$, define the \emph{$q$-dimensional partial scalar curvature} by
+\[
+  S_q^g(E) = \sum_{1 \le i < j \le q} K_g(e_i, e_j),
+\]
+where sectional curvature is normalized so that the unit sphere has curvature $1$. As the trace of the curvature operator compressed to $\Lambda^2 E$, $S_q^g(E)$ is independent of the choice of orthonormal basis; we have $S_2^g = K_g$ and $2 S_n^g = \Scal_g$, while positivity of $S_q^g$ is equivalent in orthogonal-complement notation to positivity of $(p, n)$-intermediate scalar curvature for $p = n - q$~\cite{BSW21}.
+
+In Euclidean unit balls, Petrunin~\cite{Pet23} established optimal average normal curvature bounds modeled on Gromov's flat tori, with sharp constant $\frac{3n}{n+2}$, and Raffaelli~\cite{Raf26a,Raf26b} extended average normal curvature lower bounds to Riemannian domains and tori. Chodosh and Li~\cite{CL26} introduced the radial conformal metric $e^{-3|f|^2} g$ for immersions into $\overline{B}_1^N(0)$, proving that $k(f)^2 < 3/2$ yields positive sectional curvature in the conformal class (hence finite fundamental group) and determining $C_N(\Sph^m \times \Sph^1)^2 = 3/2$ for $N \ge 2m + 4$. They also posed Conjecture~18~\cite[Section~5]{CL26}, asking whether $k(f)^2 < 9/5$ implies that $g$ is conformally equivalent to a metric whose four ordered Ricci eigenvalues satisfy $\lambda_4 < \lambda_1 + \lambda_2 + \lambda_3$.
+
+Our first aim is to unify all partial scalar curvatures $S_q$ ($2 \le q \le n$) inside geodesic balls of space forms and variable-curvature manifolds using a single radial conformal construction. For $b \in \R$, let $s_b$ solve $s_b'' + b s_b = 0$ with $s_b(0) = 0$ and $s_b'(0) = 1$, and write $C_b = s_b'$. Thus $s_K(R)$ is the radius of the round sphere isometric to the geodesic sphere $\partial B_R(o)$ in the simply connected space form of constant curvature $K$.
+
+\begin{maintheorem}[Space forms]\label{thm:space-form}
+Let $f \colon M^n \looparrowright \overline{B}_R(o)$ be a smooth immersion of a nonempty closed manifold into a closed geodesic ball of radius $R > 0$ in the simply connected $N$-dimensional space form of constant curvature $K$ (assuming $R < \pi / (2\sqrt{K})$ when $K > 0$). Fix $2 \le q \le n$ and set
+\[
+  \alpha = \frac{3q}{q + 2}, \qquad J = \frac{q(q + 2)}{4}, \qquad c_* = \frac{3q}{2(q - 1)} \frac{C_K(R)^2}{s_K(R)^2}, \qquad u(r) = \int_0^r \frac{s_K(v)}{C_K(v)} \, dv,
+\]
+where $r(x) = d(o, f(x))$. If $(k^2 + K) s_K(R)^2 \le \alpha$, then the conformal metric $\widetilde{g} = e^{-2 c_* u(r)} g$ satisfies, at every point $x \in M$ and on every $q$-dimensional subspace $E \subset T_x M$,
+\begin{equation}\label{eq:space-form-bound}
+  S_q^{\widetilde{g}}(E) \ge J e^{2 c_* u(r)} \left(\frac{\alpha}{s_K(R)^2} - K - k^2\right).
+\end{equation}
+In particular, strict inequality $(k^2 + K) s_K(R)^2 < \alpha$ yields $S_q^{\widetilde{g}} > 0$ everywhere.
+\end{maintheorem}
+
+Notice that $u(r)$ is an even smooth function of $r$, hence smooth at the center $o$; the immersion is allowed to pass through $o$ and to have arbitrary codimension. Theorem~\ref{thm:space-form} is a special case of a variable-curvature comparison theorem proved via a general convex potential $U$ and positive gradient flow.
+
+\begin{maintheorem}[Variable-curvature normal balls]\label{thm:var-curv}
+Let $(\overline{M}^N, \bar{g})$ be a Riemannian manifold, let $\overline{B}_R(o)$ ($R > 0$) be contained inside a normal geodesic ball centered at $o$, and let $f \colon M^n \looparrowright \overline{B}_R(o)$ be a smooth immersion of a nonempty closed manifold. Assume that along radial geodesics from $o$ inside $\overline{B}_R(o)$ the ambient radial sectional curvatures satisfy $\overline{K}_{\mathrm{rad}} \le b$, and along $f(M)$ the ambient partial scalar curvatures satisfy $\overline{S}_q(df(E)) \ge \frac{q(q-1)}{2} a$ for every $q$-plane $E \subset T_x M$, where $a \le b$ (and $R < \pi / (2\sqrt{b})$ if $b > 0$). Put $s_R = s_b(R)$, $C_R = C_b(R)$, $u(r) = \int_0^r s_b(v)/C_b(v) \, dv$, $c_* = \frac{3q}{2(q-1)} C_R^2 / s_R^2$, and
+\[
+  \Lambda_q = \alpha \frac{C_R^2}{s_R^2} + (\alpha - 1) a = \frac{\alpha}{s_R^2} - b - (\alpha - 1)(b - a).
+\]
+If $k^2 \le \Lambda_q$, then $\widetilde{g} = e^{-2 c_* u(r)} g$ satisfies
+\begin{equation}\label{eq:var-curv-bound}
+  S_q^{\widetilde{g}}(E) \ge J e^{2 c_* u(r)} (\Lambda_q - k^2)
+\end{equation}
+for every $x \in M$ and every $q$-plane $E \subset T_x M$.
+\end{maintheorem}
+
+Specializing Theorem~\ref{thm:space-form} to the Euclidean unit ball ($K = 0$, $R = 1$, $u(r) = r^2/2$) recovers four notable curvature regimes at once: $q = 2$ recovers Chodosh and Li's positive sectional curvature bound $k^2 < 3/2$~\cite[Proposition~2]{CL26}; $q = n - 1$ ($n \ge 3$) gives negative definite Einstein tensor ($\Scal_{\widetilde{g}} \widetilde{g} - 2 \Ric_{\widetilde{g}} > 0$) under $k^2 < \frac{3(n-1)}{n+1}$; $q = n$ gives positive scalar curvature under $k^2 < \frac{3n}{n+2}$; and $n = 4, q = 3$ resolves the four-dimensional version of Chodosh and Li's Conjecture~18 in arbitrary codimension.
+
+\begin{corollary}[Four-dimensional Conjecture~18]\label{cor:conj18}
+Let $f \colon M^4 \looparrowright \overline{B}_1^N(0) \subset \R^N$ be a smooth immersion of a closed four-manifold in arbitrary codimension. If $k(f)^2 < 9/5$, then the conformal metric $\widetilde{g} = e^{-9|f|^2/4} g$ satisfies
+\[
+  \Scal_{\widetilde{g}} - 2 \Ric_{\widetilde{g}}(v, v) = 2 S_3^{\widetilde{g}}(v^\perp) \ge \frac{15}{2} e^{9|f|^2/4}\left(\frac{9}{5} - k(f)^2\right) > 0
+\]
+for every $\widetilde{g}$-unit vector $v$, so the ordered Ricci eigenvalues of $\widetilde{g}$ obey $\lambda_4 < \lambda_1 + \lambda_2 + \lambda_3$ everywhere.
+\end{corollary}
+
+In~\cite[Conjecture~18]{CL26}, the opening notation writes $X^n$ before listing four eigenvalues $\lambda_1 \le \lambda_2 \le \lambda_3 \le \lambda_4$; Corollary~\ref{cor:conj18} settles this four-dimensional statement in full generality. It remains an open intrinsic question whether $S^2 \times T^2$ admits a metric with $\lambda_4 < \lambda_1 + \lambda_2 + \lambda_3$, so Corollary~\ref{cor:conj18} by itself does not determine $C_N(S^2 \times T^2)$.
+
+The constant $\alpha = \frac{3q}{q+2}$ is sharp across $n \ge q$ in every space form: scaling Gromov's flat $q$-torus into $\partial B_R(o)$ attains $(k^2 + K) s_K(R)^2 = \alpha$ while admitting no conformal metric of positive scalar curvature (Section~\ref{sec:critical-opt}). Moreover, at the critical equality $k^2 = \Lambda_q$ in constant curvature with $q = n$, a connected manifold whose conformal class admits no positive scalar curvature metric must lie minimally in the boundary sphere $\partial B_R(o)$ with constant normal curvature $|A(v, v)| \equiv k$.
+
+Our final main theorem establishes complete rigidity of immersions at the sectional threshold $q = 2$, $k \le \sqrt{3/2}$, in the Euclidean unit ball whenever $\pi_1(M)$ is infinite. In~\cite{CL26}, Chodosh and Li constructed the critical immersion of $\Sph^m \times \Sph^1$ into $\R^{2m+4}$, while Chow and Wan~\cite{CW26} recently classified closed orientable three-manifolds topologically for $k \le \sqrt{3/2}$ and noted the antipodal quotient involution producing twisted sphere bundles. Earlier work of Naitoh~\cite{Nai81} classified related isotropic submanifolds in complex projective space under the assumption of parallel second fundamental form. Without assuming parallel second fundamental form, orientability, or fixed codimension, we classify all critical immersions with infinite fundamental group in every dimension $m + 1 \ge 3$.
+
+\begin{maintheorem}[Critical $\sqrt{3/2}$ immersion classification]\label{thm:critical-3-2}
+Let $m \ge 2$, let $M^{m+1}$ be a closed connected smooth manifold with infinite fundamental group (possibly non-orientable), and let $f \colon M^{m+1} \looparrowright \overline{B}_1^N(0) \subset \R^N$ be a smooth immersion in arbitrary codimension with $k(f) \le \kappa := \sqrt{3/2}$. Set $R = \sqrt{2/3}$ and $b = 1/\sqrt{3}$. Then $|f| \equiv 1$, $|A(v, v)| = \kappa$ for every unit tangent vector $v$, $N \ge 2m + 4$, and the universal Riemannian cover of $(M, g)$ is isometric to
+\[
+  \Xcal = \bigl(\Sph^m(1) \times \R,\; R^2 g_{\Sph^m(1)} + 2 \, d\theta^2\bigr).
+\]
+Under this isometry and an orthogonal transformation of $\R^N$, the lifted immersion is
+\begin{equation}\label{eq:rigid-model}
+  F(x, \theta) = \bigl(R \cos\theta \, x,\; R \sin\theta \, x,\; b \cos 2\theta,\; b \sin 2\theta,\; 0\bigr) \in \R^{m+1} \times \R^{m+1} \times \R^2 \times \R^{N-2m-4}.
+\end{equation}
+Let $D(x, \theta) = (-x, \theta + \pi)$. There is a unique integer $j \ge 1$ such that the deck transformation group is $\langle D^j \rangle$; hence $\pi_1(M) \cong \Z$, and $f$ factors as the $j$-fold Riemannian covering $\Xcal / \langle D^j \rangle \to \Xcal / \langle D \rangle$ followed by the standard embedding $\Xcal / \langle D \rangle \hookrightarrow \R^N$ induced by $F$. Conversely, whenever $N \ge 2m + 4$, every $j \ge 1$ produces an immersion with these properties ($j = 1$ gives an embedding; $j = 2$ recovers the Chodosh--Li immersion of $\Sph^m \times \Sph^1$).
+\end{maintheorem}
+
+The paper is organized as follows. Section~\ref{sec:identity} derives the fourth-order spherical averaging formula, the general potential conformal identity for $S_q$, and the gradient-flow comparison lemma. Section~\ref{sec:balls} proves an abstract potential comparison theorem, deduces Theorems~\ref{thm:var-curv} and~\ref{thm:space-form}, and records the special cases including Corollary~\ref{cor:conj18}. Section~\ref{sec:critical-opt} develops the quantitative remainder, global criticality for $q = n$, and space-form optimality via Gromov's flat tori. Section~\ref{sec:rigidity} proves Theorem~\ref{thm:critical-3-2}.
+
+\section{Spherical averaging and the conformal \texorpdfstring{$S_q$}{Sq} identity}\label{sec:identity}
+
+To control $S_q^{\widetilde{g}}(E)$ uniformly across all codimensions, we first eliminate the off-diagonal norm $|A_E|^2$ from the Gauss equation via fourth-order averaging over the unit sphere $S(E)$, and then complete the square against the ambient Hessian of a smooth potential function $U$.
+
+We fix $2 \le q \le n$, a point $x \in M$, and a $q$-plane $E \subset T_x M$ with $g$-orthonormal basis $\{e_1, \dots, e_q\}$, and define
+\[
+  \overline{S}_q(E) = \sum_{1 \le i < j \le q} \overline{K}\bigl(df(e_i), df(e_j)\bigr), \qquad T = \sum_{i=1}^q A(e_i, e_i), \qquad |A_E|^2 = \sum_{i,j=1}^q |A(e_i, e_j)|^2,
+\]
+and let $\Acal_E = \int_{S(E)} |A(v, v)|^2 \, d\mu(v)$ be the uniform spherical average of $|A(v, v)|^2$ over $S(E)$. We also set the dimensional constants
+\[
+  \alpha = \frac{3q}{q+2}, \qquad J = \frac{q(q+2)}{4}, \qquad L = \frac{q(q-1)}{2}, \qquad D = \frac{(q-1)^2}{3}, \qquad B = \alpha - 1 = \frac{2(q-1)}{q+2}.
+\]
+Direct inspection confirms the algebraic relations $L = J B$, $L - D = D/B$, and $L^2 / D = J \alpha = 3q^2/4$.
+
+\begin{lemma}[Pointwise conformal identity]\label{lem:conformal-identity}
+Let $U$ be a smooth function on an open neighborhood of $f(M)$ in $\overline{M}^N$, set $u = U \circ f$ and $Z = \bar{\nabla} U$, and identify tangent vectors with their images under $df$. Write $t = |Z^\top| = |\nabla u|$ and $t_E = |\Pi_{df(E)} Z|$. For any $\beta \in \R$, define the modified ambient Hessian
+\[
+  H = \bar{\nabla}^2 U - \bar{g} - \beta \, dU \otimes dU, \qquad H_E = \sum_{i=1}^q H\bigl(df(e_i), df(e_i)\bigr).
+\]
+Then for any smooth function $F \colon \R \to \R$, setting $c = F'(u)$, $c' = F''(u)$, and $\widetilde{g} = e^{-2 F(u)} g$, we have
+\begin{align}
+  e^{-2 F(u)} S_q^{\widetilde{g}}(E)
+  &= \overline{S}_q(E) - J \Acal_E + 2 L c + \frac{3}{4}\left|T + \frac{2(q-1)c}{3} Z^\perp\right|^2 \nonumber\\
+  &\quad + (q - 1) c H_E + (q - 1)(c' + c^2 + \beta c) t_E^2 - D c^2 \left(|Z|^2 + \frac{t^2}{B}\right). \label{eq:master-id}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We first express $S_q^g(E)$ in terms of $T$ and $\Acal_E$. On $S(E)$, let $a_4 = \int v_1^4$ and $b_4 = \int v_1^2 v_2^2$. Reflection symmetry kills odd moments, a $45^\circ$ rotation in $(v_1, v_2)$ yields $a_4 = (2 a_4 + 6 b_4)/4$ (hence $a_4 = 3 b_4$), and $1 = q a_4 + q(q-1) b_4$ gives $b_4 = 1/(q(q+2))$. Expanding $|A(v, v)|^2$, the three Wick pairings contribute $|T|^2$, $|A_E|^2$, and $|A_E|^2$, so $q(q+2)\Acal_E = |T|^2 + 2|A_E|^2$. Eliminating $|A_E|^2$ from the Gauss equation $2(S_q^g(E) - \overline{S}_q(E)) = |T|^2 - |A_E|^2$ yields
+\begin{equation}\label{eq:gauss-Sq}
+  S_q^g(E) = \overline{S}_q(E) + \frac{3}{4}|T|^2 - J \Acal_E.
+\end{equation}
+
+Next, put $\varphi = -F(u)$, so $\widetilde{g} = e^{2\varphi} g$. For each pair $1 \le i < j \le q$, the conformal sectional curvature formula gives $e^{2\varphi} \widetilde{K}_{ij} = K_{ij} - \varphi_{ii} - \varphi_{jj} + \varphi_i^2 + \varphi_j^2 - |\nabla \varphi|^2$, with derivatives taken in $g$. Summing over $i < j \le q$, each diagonal term appears $q - 1$ times and $|\nabla \varphi|^2 = c^2 t^2$ appears $L$ times. Substituting $\varphi_{ii} = -c' u_i^2 - c u_{ii}$ and the restricted Hessian formula
+\[
+  u_{ii} = \bar{\nabla}^2 U\bigl(df(e_i), df(e_i)\bigr) + \ip{Z^\perp}{A(e_i, e_i)} = 1 + \beta u_i^2 + H\bigl(df(e_i), df(e_i)\bigr) + \ip{Z^\perp}{A(e_i, e_i)}
+\]
+into the sum together with~\eqref{eq:gauss-Sq}, we complete the square of $\frac{3}{4}|T|^2 + (q-1)c\ip{Z^\perp}{T}$ at a cost of $-D c^2 |Z^\perp|^2$. Writing $|Z^\perp|^2 = |Z|^2 - t^2$ and noting that $D - L = -D/B$ yields~\eqref{eq:master-id}.
+\end{proof}
+
+To bound the tangential gradient term $-D c^2 t^2 / B$ in~\eqref{eq:master-id} without restricting the codimension, we integrate along the positive gradient flow of $u$ on the closed manifold $M$.
+
+\begin{lemma}[Gradient comparison]\label{lem:grad-comp}
+Under the notation of Lemma~\ref{lem:conformal-identity}, assume that on $f(M)$ we have $H \ge 0$, $|Z| \le W$ for a constant $W > 0$, and $u \le U_*$. Letting $d = k W - 1$ and defining
+\[
+  G(s) = 2 \int_s^{U_*} e^{-2\beta(v - s)} \, dv =
+  \begin{cases}
+    \bigl(1 - e^{-2\beta(U_* - s)}\bigr)/\beta, & \beta \ne 0, \\
+    2(U_* - s), & \beta = 0.
+  \end{cases}
+\]
+Then on the nonempty closed manifold $M$, we have $d \ge 0$ and
+\begin{equation}\label{eq:grad-comp}
+  t^2 \le d \, G(u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $H \ge 0$ and $|Z^\perp| \le |Z| \le W$, the restricted Hessian satisfies $\nabla^2 u \ge (1 - k W) g + \beta \, du \otimes du = -d g + \beta \, du \otimes du$. Evaluating at a global maximum of $u$ on the nonempty closed manifold $M$ gives $du = 0$ and $\nabla^2 u \le 0$, whence $d \ge 0$.
+
+For any starting point $x_0 \in M$, we consider the positive gradient flow $\dot{x}(\tau) = \nabla u(x(\tau))$, which exists for all $\tau \ge 0$ by compactness of $M$. Along the flow, $\dot{u} = t^2 \ge 0$ and
+\[
+  \frac{d}{d\tau}\bigl(e^{-2\beta u} t^2\bigr) = 2 e^{-2\beta u}\bigl(\nabla^2 u(\nabla u, \nabla u) - \beta t^4\bigr) \ge -2 d \, e^{-2\beta u} \dot{u}.
+\]
+Because $\int_0^\infty t^2(\tau) \, d\tau \le U_* - u(x_0) < \infty$, there exists a sequence $\tau_j \to \infty$ with $t(\tau_j) \to 0$. Since $u(x_0) \le u(\tau) \le U_*$, the factor $e^{-2\beta u(\tau)}$ is bounded uniformly above and below for every $\beta \in \R$, so $e^{-2\beta u(\tau_j)} t^2(\tau_j) \to 0$. Integrating from $0$ to $\tau_j$, letting $j \to \infty$, and using $d \ge 0$ together with $\lim_{\tau \to \infty} u(\tau) \le U_*$ gives
+\[
+  e^{-2\beta u(x_0)} t^2(x_0) \le 2 d \int_{u(x_0)}^{U_*} e^{-2\beta v} \, dv,
+\]
+which multiplies through by $e^{2\beta u(x_0)}$ to yield~\eqref{eq:grad-comp}.
+\end{proof}
+
+\section{Potential comparison and geodesic balls}\label{sec:balls}
+
+Combining Lemmas~\ref{lem:conformal-identity} and~\ref{lem:grad-comp} yields an abstract comparison theorem for arbitrary convex potentials, from which Theorems~\ref{thm:var-curv}, \ref{thm:space-form}, and Corollary~\ref{cor:conj18} follow directly.
+
+\begin{proposition}[Potential comparison]\label{prop:potential}
+Suppose $\overline{S}_q(df(E)) \ge L a$ for every $q$-plane $E \subset T_x M$ along $f(M)$. Assume there exist a smooth potential $U$ on a neighborhood of $f(M)$ and constants $\beta, U_* \in \R$, $W > 0$ such that $H \ge 0$, $u \le U_*$, and $|Z| \le W$ along $f(M)$. Let $c_* = \frac{L}{D W^2} = \frac{3q}{2(q-1) W^2}$. If $c_* + \beta \ge 0$ and
+\begin{equation}\label{eq:pot-cond}
+  (k W - 1) G(u) \le B\bigl(W^2 - |Z|^2\bigr)
+\end{equation}
+holds along $f(M)$, then $\widetilde{g} = e^{-2 c_* u} g$ satisfies
+\begin{equation}\label{eq:pot-bound}
+  e^{-2 c_* u} S_q^{\widetilde{g}}(E) \ge J\left(\frac{\alpha}{W^2} + B a - k^2\right)
+\end{equation}
+for every $x \in M$ and every $q$-plane $E \subset T_x M$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:grad-comp} and~\eqref{eq:pot-cond} give $|Z|^2 + t^2/B \le W^2$. Taking the linear function $F(u) = c u$ ($c > 0$, $c + \beta \ge 0$) in Lemma~\ref{lem:conformal-identity} and dropping the nonnegative square, $H_E$, and $t_E^2$ terms while using $\Acal_E \le k^2$, we obtain
+\[
+  e^{-2 c u} S_q^{\widetilde{g}}(E) \ge L a - J k^2 + 2 L c - D W^2 c^2.
+\]
+The quadratic in $c$ is maximized at $c = c_* = L/(D W^2)$, where $2 L c_* - D W^2 c_*^2 = L^2 / (D W^2) = J \alpha / W^2$. Using $L = J B$ gives~\eqref{eq:pot-bound}. (More generally, retaining a nonlinear $F(u)$ with $c = F'(u) \ge 0$ and $c' + c^2 + \beta c \ge 0$ yields an analogous one-dimensional differential inequality.)
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:var-curv} and~\ref{thm:space-form}]
+Under the hypotheses of Theorem~\ref{thm:var-curv}, abbreviate $s = s_b$ and $C = C_b$, so that $C^2 + b s^2 = 1$ and $C > 0$ on $[0, R]$ (using $R < \pi / (2\sqrt{b})$ when $b > 0$). We put $w(r) = s(r)/C(r)$ and $U(r) = \int_0^r w(v) \, dv$; explicitly, $U(r) = -\frac{1}{b}\log C(r)$ for $b \ne 0$ and $U(r) = r^2/2$ for $b = 0$. Since $w$ is odd and smooth on $(-R - \epsilon, R + \epsilon)$, $U$ is an even smooth function of $r$ and hence smooth on the normal geodesic ball containing $\overline{B}_R(o)$, including at $o$. Observe that $w' = 1 + b w^2 = 1/C^2 > 0$, so $w$ is strictly increasing with maximum $W := w(R) = s_R / C_R > 0$.
+
+On $\overline{B}_R(o) \setminus \{o\}$, the Hessian comparison theorem under $\overline{K}_{\mathrm{rad}} \le b$ yields $\bar{\nabla}^2 r \ge \frac{C(r)}{s(r)}(\bar{g} - dr \otimes dr)$, whence
+\[
+  \bar{\nabla}^2 U = w'(r) \, dr \otimes dr + w(r) \bar{\nabla}^2 r \ge \bar{g} + b w(r)^2 dr \otimes dr = \bar{g} + b \, dU \otimes dU.
+\]
+By smoothness, this inequality extends continuously to $r = 0$, verifying $H \ge 0$ with $\beta = b$, $|Z| = w(r) \le W$, and $U_* = U(R)$. Next, since $W^{-2} = s_R^{-2} - b$ and $\frac{3q}{2(q-1)} > 1$, we have $c_* + b = \frac{3q}{2(q-1)} W^{-2} + b > 0$ for every $b \in \R$ (when $b < 0$, $W^{-2} = s_R^{-2} + |b| > |b|$).
+
+To verify~\eqref{eq:pot-cond}, note that $e^{2 b U} = C^{-2} = 1 + b w^2$ for $b \ne 0$, which gives $G(u) = (1 - C_R^2 / C^2)/b = C_R^2 (W^2 - w^2)$; the same formula $G(u) = 2(R^2/2 - r^2/2) = C_R^2 (W^2 - w^2)$ holds at $b = 0$. Using $k^2 \le \Lambda_q = \alpha / W^2 + B a$ together with $a \le b$ and $\alpha = 1 + B$, we find
+\[
+  k^2 W^2 \le \alpha + B b W^2 = 1 + B(1 + b W^2) = 1 + \frac{B}{C_R^2}.
+\]
+Rationalizing $\sqrt{1 + B/C_R^2} - 1$ gives
+\begin{equation}\label{eq:half-margin}
+  (k W - 1) C_R^2 \le \frac{B}{\sqrt{1 + B/C_R^2} + 1} < \frac{B}{2},
+\end{equation}
+so $(k W - 1) G(u) \le \frac{B}{2}(W^2 - w^2)$, verifying~\eqref{eq:pot-cond} with a factor-of-$2$ margin. Proposition~\ref{prop:potential} immediately yields~\eqref{eq:var-curv-bound} and proves Theorem~\ref{thm:var-curv}. Setting $a = b = K$ gives $\Lambda_q = \alpha / s_K(R)^2 - K$, proving Theorem~\ref{thm:space-form}.
+\end{proof}
+
+\begin{example}[Cartan--Hadamard balls and Euclidean specializations]
+If $\overline{M}^N$ is complete and simply connected with $-\ell^2 \le \overline{K} \le 0$, the Cartan--Hadamard theorem rules out cut points; applying Theorem~\ref{thm:var-curv} with $a = -\ell^2$ and $b = 0$ yields $S_q^{\widetilde{g}} > 0$ whenever $k^2 R^2 < \alpha - B \ell^2 R^2$. In Euclidean balls ($K = 0, R = 1$), Theorem~\ref{thm:space-form} gives $\widetilde{g}_q = \exp\!\bigl(-\frac{3q}{2(q-1)} r^2\bigr) g$ with $S_q^{\widetilde{g}_q}(E) \ge J e^{\frac{3q}{2(q-1)} r^2}(\alpha - k^2)$. Taking $q = 3, n = 4$ gives $\alpha = 9/5$, $2J = 15/2$, $\widetilde{g}_3 = e^{-9r^2/4} g$, and $2 S_3^{\widetilde{g}_3}(v^\perp) = \Scal_{\widetilde{g}_3} - 2 \Ric_{\widetilde{g}_3}(v, v)$, which proves Corollary~\ref{cor:conj18}. Likewise, $q = 2$ gives $K_{\widetilde{g}_2} \ge 2 e^{3r^2}(3/2 - k^2)$, $q = n - 1$ ($n \ge 3$) gives negative definite Einstein tensor for $k^2 < 3(n-1)/(n+1)$, and $q = n$ gives positive scalar curvature for $k^2 < 3n/(n+2)$.
+\end{example}
+
+\section{Quantitative remainder, criticality, and optimality}\label{sec:critical-opt}
+
+Retaining the nonnegative terms dropped in the proof of Theorem~\ref{thm:var-curv} yields quantitative stability bounds, a global criticality theorem for $q = n$, and sharpness of the unified threshold $\alpha = \frac{3q}{q+2}$.
+
+\begin{proposition}[Quantitative remainder and criticality]\label{prop:remainder}
+Under the hypotheses of Theorem~\ref{thm:var-curv}, let $c = c_*$ and define $\Delta_E = e^{-2 c u} S_q^{\widetilde{g}}(E) - J(\Lambda_q - k^2)$. Then
+\begin{align}
+  \Delta_E &= \bigl(\overline{S}_q(df(E)) - L a\bigr) + J(k^2 - \Acal_E) + \frac{3}{4}\left|T + \frac{q}{W^2} Z^\perp\right|^2 \nonumber\\
+  &\quad + (q - 1) c H_E + (q - 1) c(c + b) t_E^2 + D c^2 \left(W^2 - w^2 - \frac{t^2}{B}\right), \label{eq:exact-rem}
+\end{align}
+where every term is nonnegative and the last term is at least $\frac{1}{2} D c^2 (W^2 - w^2)$. Consequently:
+\begin{enumerate}
+  \item[(i)] If $\Delta_E \le \varepsilon$, then $W^2 - w^2 \le \frac{2\varepsilon}{D c^2}$, $k^2 - \Acal_E \le \frac{\varepsilon}{J}$, and $\bigl|T + \frac{q}{W^2} Z^\perp\bigr| \le 2\sqrt{\varepsilon / 3}$ (in the Euclidean unit ball, $1 - r^2 \le \frac{8\varepsilon}{3 q^2}$).
+  \item[(ii)] If $k^2 = \Lambda_q$ and $S_q^{\widetilde{g}}(E) = 0$, then $r = R$, $Z^\top = 0$, $T = -\frac{q}{W^2} Z^\perp$, and $|A(v, v)| = k$ for every $v \in S(E)$.
+  \item[(iii)] Suppose in addition that $\overline{M}^N$ has constant curvature $K$, $M^n$ is connected, $q = n$, $(k^2 + K) s_K(R)^2 = \frac{3n}{n+2}$, and $[g]$ contains no metric of positive scalar curvature. Then $f(M)$ lies minimally inside the boundary geodesic sphere $\partial B_R(o)$ and $|A(v, v)| \equiv k$ for every unit tangent vector $v \in TM$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Subtracting $J(\Lambda_q - k^2)$ from~\eqref{eq:master-id} at $c = c_*$ yields~\eqref{eq:exact-rem} identically, and~\eqref{eq:half-margin} ensures $W^2 - w^2 - t^2/B \ge \frac{1}{2}(W^2 - w^2) \ge 0$. Part~(i) follows immediately (with $D c_*^2 = 3q^2/4$ in the Euclidean unit ball). For~(ii), $\Delta_E = 0$ yields $w(r) = W$, hence $r = R$ (since $w$ is strictly increasing), $t^2 \le \frac{B}{2}(W^2 - w^2) = 0$ (so $Z^\top = 0$), $T = -\frac{q}{W^2} Z^\perp$, and $\Acal_E = k^2$, which by continuity implies $|A(v, v)| = k$ on $S(E)$.
+
+For~(iii), we have $\Scal_{\widetilde{g}} = 2 S_n^{\widetilde{g}} \ge 0$ everywhere. We claim $\Scal_{\widetilde{g}} \equiv 0$. Indeed, for $n \ge 3$, if $\Scal_{\widetilde{g}}$ were positive somewhere on connected $M$, then the first eigenvalue of the conformal Laplacian $-\frac{4(n-1)}{n-2}\Delta_{\widetilde{g}} + \Scal_{\widetilde{g}}$ would be strictly positive (otherwise a first eigenfunction would be constant and hence zero), and rescaling $\widetilde{g}$ by $z_1^{4/(n-2)}$ for a positive first eigenfunction $z_1$ would give a conformal metric of positive scalar curvature, a contradiction. (For $n = 2$, solving $\Delta_{\widetilde{g}} v = K_{\widetilde{g}} - \bar{K}$ with $\bar{K} = \frac{1}{\mathrm{Area}}\int K_{\widetilde{g}} > 0$ yields a conformal metric of constant positive curvature $\bar{K}$, again a contradiction.) Thus $\Scal_{\widetilde{g}} \equiv 0$ everywhere, so~(ii) gives $r \equiv R$, $Z^\perp = W \partial_r$, $T = -n \partial_r / W$, and $|A(v, v)| \equiv k$ in every unit direction. Because the geodesic sphere $\partial B_R(o)$ has second fundamental form $-\bar{g}|_{\partial B_R} \partial_r / W$, the mean curvature of $f(M)$ inside $\partial B_R(o)$ is $T + n \partial_r / W = 0$, proving minimality.
+\end{proof}
+
+\begin{proposition}[Sharpness of $\frac{3q}{q+2}$ in space forms]\label{prop:sharp}
+For every $q \ge 2$, every $K \in \R$, and every $R > 0$ ($R < \pi / (2\sqrt{K})$ if $K > 0$), there exists a closed flat $q$-torus immersed in $\partial B_R(o) \subset \overline{M}^N(K)$ (for sufficiently large $N$) satisfying $(k^2 + K) s_K(R)^2 = \frac{3q}{q+2}$ whose induced conformal class admits no metric with $S_q > 0$.
+\end{proposition}
+
+\begin{proof}
+Gromov's flat $q$-torus sits in a unit Euclidean sphere $\Sph^{N_0}(1)$ with constant Euclidean normal curvature squared $|A_{\R}(v, v)|^2 \equiv \alpha = \frac{3q}{q+2}$~\cite{Pet23}; by the Gauss formula for $\Sph^{N_0}(1)$, its intrinsic normal curvature squared inside $\Sph^{N_0}(1)$ equals $\alpha - 1$. Rescaling by $s_K(R)$ embeds this flat torus isometrically into the geodesic sphere $\partial B_R(o) \subset \overline{M}^N(K)$. Since the normal inside $\partial B_R(o)$ is orthogonal to $\partial_r$, the ambient normal curvature squared satisfies
+\[
+  k^2 = \frac{\alpha - 1}{s_K(R)^2} + \frac{C_K(R)^2}{s_K(R)^2} = \frac{\alpha}{s_K(R)^2} - K.
+\]
+Finally, a flat $q$-torus admits no conformal metric $e^{2v} g$ of strictly positive scalar curvature ($2 S_q$): at a global minimum of $v$, $\nabla v = 0$ and $\Delta v \ge 0$, so $e^{2v} \Scal_{e^{2v}g} = -2(q-1)\Delta v - (q-1)(q-2)|\nabla v|^2 \le 0$.
+\end{proof}
+
+\section{Classification of critical immersions with infinite fundamental group}\label{sec:rigidity}
+
+We now specialize to the sectional threshold $q = 2$, $k \le \kappa := \sqrt{3/2}$ in the Euclidean unit ball, and prove Theorem~\ref{thm:critical-3-2}. Throughout this section, $m \ge 2$, $M^{m+1}$ is a closed connected smooth manifold with infinite $\pi_1(M)$, and $f \colon M^{m+1} \looparrowright \overline{B}_1^N(0) \subset \R^N$ satisfies $k(f) \le \kappa$. We write $R = \sqrt{2/3} = 1/\kappa$ and $b = 1/\sqrt{3}$.
+
+\subsection{Conformal splitting of the universal cover and horizontal leaves}
+
+Let $r = |f|$, $\rho = r^2/2$, $u = |f^\top| = |\nabla \rho|$, and $g_0 = e^{-3 r^2} g = e^{-6 \rho} g$. Applying Theorem~\ref{thm:space-form} and Proposition~\ref{prop:remainder} at $q = 2$, $K = 0$, $R = 1$ (with $k \le \kappa$, $c_* = 3$, and $u^2 \le (\kappa - 1)(1 - r^2)$ by Lemma~\ref{lem:grad-comp}) gives the exact identity
+\[
+  e^{-3 r^2} K_{g_0}(E) = 2(\kappa^2 - \Acal_E) + \frac{3}{4}|T + 2 f^\perp|^2 + 9 u_E^2 + 3(1 - r^2) - 6 u^2,
+\]
+where $3(1 - r^2) - 6 u^2 \ge (9 - 6\kappa)(1 - r^2) \ge 0$ with $9 - 6\kappa = 9 - 3\sqrt{6} > 0$. Hence $K_{g_0} \ge 0$ everywhere, and any $2$-plane $E$ with $K_{g_0}(E) = 0$ satisfies
+\begin{equation}\label{eq:crit-zero-2d}
+  |f| = 1, \qquad f^\top = 0, \qquad \tr_E^g A = -2 f, \qquad |A(v, v)| = \kappa \quad (v \in S(E)).
+\end{equation}
+
+Let $p \colon \widetilde{M} \to M$ be the universal covering and set $F = f \circ p$. Because $\pi_1(M)$ is infinite, the closed discrete fiber of $p$ is infinite, so $\widetilde{M}$ is noncompact. The complete metric $p^* g_0$ has nonnegative sectional curvature (hence nonnegative Ricci curvature). By the Hopf--Rinow theorem, we may pick minimizing unit-speed geodesic segments in $(\widetilde{M}, p^* g_0)$ of lengths $2 \ell_i \to \infty$; shifting their midpoints into a fixed compact fundamental domain by deck transformations and passing to a convergent subsequence of initial tangent vectors yields a minimizing line in $(\widetilde{M}, p^* g_0)$.
+
+By the Cheeger--Gromoll splitting theorem~\cite{CG71} (which requires no orientability), $(\widetilde{M}, p^* g_0)$ splits isometrically as a product with a line factor. At every point of $\widetilde{M}$, the mixed $2$-plane spanned by the line direction and any horizontal unit vector has zero sectional curvature in $p^* g_0$. Applying~\eqref{eq:crit-zero-2d} to these mixed planes gives $|F| \equiv 1$ identically on $\widetilde{M}$, whence
+\[
+  p^* g_0 = e^{-3} p^* g
+\]
+everywhere. The splitting therefore transfers verbatim to the original induced metric: after rescaling the factors, we write $(\widetilde{M}, p^* g) = (L^m, g_L) \times (\R, ds^2)$, where $V = \partial_s$ is the $p^* g$-unit line field. From now on, all unit vectors and second fundamental forms refer to $p^* g$.
+
+\begin{lemma}\label{lem:horiz-sphere}
+We have $|A(v, v)| = \kappa$ for every unit vector $v \in T\widetilde{M}$, $(L^m, g_L)$ is isometric to $(\Sph^m(1), R^2 g_{\Sph^m(1)})$, and there exists a smooth normal vector field $\xi$ along $F$ with $|\xi| \equiv \kappa$ such that $A(X, Y) = g_L(X, Y) \xi$ for all horizontal vectors $X, Y \in TL$.
+\end{lemma}
+
+\begin{proof}
+Every unit tangent vector $v \in T\widetilde{M}$ lies in a mixed $2$-plane $E = \spn\{V, X\}$ for some horizontal unit vector $X \in TL$, so~\eqref{eq:crit-zero-2d} gives $|A(v, v)| = \kappa$ for all unit $v$ and
+\begin{equation}\label{eq:xi-def}
+  A(X, X) = -2 F - A(V, V) =: \xi, \qquad |\xi| = \kappa.
+\end{equation}
+Since the right-hand side of~\eqref{eq:xi-def} is independent of the horizontal unit vector $X$, homogeneity and polarization give $A(X, Y) = g_L(X, Y) \xi$ for all $X, Y \in TL$. Each horizontal leaf $L \times \{s\}$ is totally geodesic in $L \times \R$, so its Euclidean second fundamental form is $g_L \xi$. The Gauss equation gives $K_L \equiv |\xi|^2 = 3/2 = 1/R^2$. Because $\widetilde{M} = L \times \R$ is complete and simply connected and $m \ge 2$, the space-form classification gives a single fixed isometry $(L, g_L) \cong (\Sph^m(1), R^2 g_{\Sph^m(1)})$ for all $s \in \R$.
+\end{proof}
+
+\subsection{Codazzi equation, linear representation, and elimination of twist}
+
+For a fixed $s \in \R$, consider the horizontal leaf $\Sph^m(1) \times \{s\} \hookrightarrow \R^N$ with second fundamental form $A_s = g_L \xi$ and normal connection $\nabla^\perp$. Since $\nabla^L g_L = 0$, the Codazzi equation reads $g_L(Y, Z) \nabla^\perp_X \xi = g_L(X, Z) \nabla^\perp_Y \xi$. For any nonzero $X \in TL$, choosing a unit $Y = Z \in TL$ orthogonal to $X$ (which is possible precisely because $m \ge 2$) yields $\nabla^\perp_X \xi = 0$. Since $\ip{A_s(X, Y)}{\xi} = \kappa^2 g_L(X, Y)$, the shape operator in direction $\xi$ is $\kappa^2 I$, and the Weingarten formula gives $D_X^{\R^N} \xi = -\kappa^2 dF(X)$. Defining
+\[
+  a := F + R^2 \xi,
+\]
+we obtain $D_X^{\R^N} a = (1 - R^2 \kappa^2) dF(X) = 0$ for all $X \in TL$. Hence $a = a(s)$ depends smoothly only on $s$, and $|F - a| = R^2 \kappa = R$.
+
+We fix a basepoint $e \in \Sph^m(1)$ and define a smooth family of linear maps $U(s) \colon \R^{m+1} \to \R^N$ by
+\[
+  U(s) e = \frac{F(e, s) - a(s)}{R} = -R \xi(e, s), \qquad U(s) y = \frac{1}{R} dF_{(e, s)}(y, 0) \quad (y \perp e).
+\]
+Because $\xi \perp dF(TL)$ and the horizontal metric is $R^2 g_{\Sph^m(1)}$, we have $U(s)^* U(s) = I_{m+1}$. Along any unit-speed horizontal great circle $x(t) = e \cos(t/R) + y \sin(t/R)$ ($|y| = 1, y \perp e$), the curve $Y(t) = F(x(t), s) - a(s)$ solves $Y'' = A_s(x', x') = \xi = -Y/R^2$ with $Y(0) = R U(s) e$ and $Y'(0) = U(s) y$, so $Y(t) = R U(s) x(t)$. Because these great circles cover $\Sph^m(1)$, we obtain the global linear representation
+\begin{equation}\label{eq:F-linear}
+  F(x, s) = a(s) + R U(s) x \qquad \text{for all } (x, s) \in \Sph^m(1) \times \R.
+\end{equation}
+Evaluating $|F(\pm x, s)|^2 = 1$ and taking the difference and sum gives $a(s) \perp \im U(s)$ and $|a(s)|^2 = 1 - R^2 = 1/3 = b^2$.
+
+Next, because $V = \partial_s$ is parallel in $L \times \R$, we have $F_{ss} = A(V, V)$. By~\eqref{eq:xi-def} and $\xi = (a - F)/R^2 = \frac{3}{2}(a - F)$,
+\[
+  F_{ss} = -2 F - \xi = -\frac{1}{2} F - \frac{3}{2} a.
+\]
+Substituting~\eqref{eq:F-linear} and taking the sum and difference at $\pm x$ decouples the ordinary differential equations:
+\begin{equation}\label{eq:ode}
+  a'' + 2 a = 0, \qquad U'' + \frac{1}{2} U = 0.
+\end{equation}
+
+We reparameterize the line by $\theta = s/\sqrt{2}$, so that $ds^2 = 2 \, d\theta^2$ and~\eqref{eq:ode} becomes $a_{\theta\theta} + 4 a = 0$ and $U_{\theta\theta} + U = 0$. Hence there exist constant vectors $p_1, p_2 \in \R^N$ and constant linear maps $P, Q \colon \R^{m+1} \to \R^N$ such that
+\[
+  a(\theta) = b(p_1 \cos 2\theta + p_2 \sin 2\theta), \qquad U(\theta) = P \cos\theta + Q \sin\theta.
+\]
+From $|a(\theta)| \equiv b$, the vectors $p_1, p_2$ are orthonormal. Evaluating $U(\theta)^* U(\theta) = I_{m+1}$ at $\theta = 0, \pi/2, \pi/4$ gives
+\begin{equation}\label{eq:PQ-skew}
+  P^* P = Q^* Q = I_{m+1}, \qquad P^* Q + Q^* P = 0.
+\end{equation}
+Because $a(\theta + \pi/2) = -a(\theta)$, the vector $a(\theta)$ is orthogonal to both $\im U(\theta)$ and $\im U(\theta + \pi/2)$, whose invertible linear combinations span $\im P$ and $\im Q$; varying $\theta$ shows that $\spn\{p_1, p_2\} \perp (\im P + \im Q)$.
+
+To rule out skew-symmetric twisting between $P$ and $Q$, use the product orthogonality $\ip{dF(y, 0)}{F_\theta} = 0$ at $\theta = 0$ for any $x \in \Sph^m(1)$ and $y \perp x$. Since $p_2 \perp \im P$, this yields
+\[
+  0 = \ip{R P y}{2 b p_2 + R Q x} = R^2 \ip{y}{P^* Q x}.
+\]
+Thus $P^* Q x$ is parallel to $x$, while by~\eqref{eq:PQ-skew} we have $\ip{x}{P^* Q x} = 0$; hence $P^* Q x = 0$ for every $x \in \Sph^m(1)$, i.e., $P^* Q = 0$. Consequently, the images of $P$, $Q$, and $\spn\{p_1, p_2\}$ are pairwise orthogonal, yielding $2(m+1) + 2 = 2m + 4$ orthonormal vectors in $\R^N$. Therefore $N \ge 2m + 4$, and an ambient orthogonal transformation puts $F$ into the normal form~\eqref{eq:rigid-model}.
+
+\subsection{Deck group, converse verification, and quotient topology}
+
+From~\eqref{eq:rigid-model}, $F(x, \theta) = F(x', \theta')$ if and only if $2\theta' \equiv 2\theta \pmod{2\pi}$ and $x' = (-1)^\ell x$ where $\theta' = \theta + \ell \pi$, i.e., $(x', \theta') = D^\ell(x, \theta)$ for some $\ell \in \Z$. Every deck transformation $\gamma \in \Deck(p)$ satisfies $F \circ \gamma = F$, so the integer-valued continuous function $(\theta(\gamma z) - \theta(z))/\pi$ on connected $\Xcal$ is constant, whence $\Deck(p) \subset \langle D \rangle \cong \Z$. Since $\pi_1(M)$ is infinite, $\Deck(p) = \langle D^j \rangle$ for a unique integer $j \ge 1$ (intrinsically equal to the fiber cardinality of $f$). Hence $\pi_1(M) \cong \Z$, and $f$ factors as the $j$-fold covering $\Xcal / \langle D^j \rangle \to \Xcal / \langle D \rangle$ followed by the standard embedding $\Xcal / \langle D \rangle \hookrightarrow \R^N$.
+
+Conversely, suppose $N \ge 2m + 4$ and let $F$ be given by~\eqref{eq:rigid-model}. Writing $z = (\cos\theta \, x, \sin\theta \, x)$ and $w = (\cos 2\theta, \sin 2\theta)$ (omitting trailing zeros), we have $|F|^2 = R^2 + b^2 = 1$, horizontal induced metric $R^2 g_{\Sph^m(1)}$, vanishing mixed metric term, and $|F_\theta|^2 = R^2 + 4 b^2 = 2$. Taking orthonormal tangent vectors $V = 2^{-1/2}\partial_\theta$ and $X = (y/R, 0)$ ($|y| = 1, y \perp x$), differentiating along vertical and horizontal geodesics gives
+\[
+  B := A(V, V) = \left(-\frac{R}{2} z,\; -2 b w\right), \qquad \xi := A(X, X) = \left(-\frac{1}{R} z,\; 0\right),
+\]
+\[
+  C := A(V, X) = \frac{1}{\sqrt{2}}(-\sin\theta \, y,\; \cos\theta \, y,\; 0,\; 0).
+\]
+Direct computation shows $|B|^2 = |\xi|^2 = 3/2$, $|C|^2 = \ip{B}{\xi} = 1/2$, and $C \perp B, \xi$. For any tangent vector $v = \lambda V + \eta X$,
+\[
+  |A(v, v)|^2 = \lambda^4 |B|^2 + \eta^4 |\xi|^2 + \lambda^2 \eta^2 \bigl(2\ip{B}{\xi} + 4|C|^2\bigr) = \frac{3}{2}(\lambda^2 + \eta^2)^2.
+\]
+For every $j \ge 1$, the group $\langle D^j \rangle$ preserves both the metric and $F$, and acts freely, properly discontinuously, and cocompactly on simply connected $\Xcal$, so $\Xcal / \langle D^j \rangle$ is a closed manifold with fundamental group $\Z$. When $j = 1$, the fiber calculation shows that the induced immersion is injective and hence an embedding; when $j = 2$, the quotient is $\Sph^m \times \Sph^1$ and recovers the double-covered immersion of~\cite{CL26}. More generally, $\Xcal / \langle D^j \rangle$ is the mapping torus of $x \mapsto (-1)^j x$ on $\Sph^m$: it is diffeomorphic to $\Sph^m \times \Sph^1$ whenever $j$ is even or $m$ is odd (as $-I \in SO(m+1)$ is smoothly isotopic to the identity), and is the non-orientable twisted $\Sph^m$-bundle over $\Sph^1$ whenever $j$ is odd and $m$ is even. This completes the proof of Theorem~\ref{thm:critical-3-2}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BSW21}
+M.~Burkemper, C.~Searle, and M.~Walsh, \emph{Positive $(p, n)$-intermediate scalar curvature and cobordism}, preprint, arXiv:2110.12069, 2021.
+
+\bibitem{CG71}
+J.~Cheeger and D.~Gromoll, \emph{The splitting theorem for manifolds of nonnegative Ricci curvature}, J. Differential Geom. \textbf{6} (1971/72), 119--128.
+
+\bibitem{CL26}
+O.~Chodosh and C.~Li, \emph{Immersions with small normal curvature}, preprint, arXiv:2602.15728, 2026.
+
+\bibitem{CW26}
+T.-K.~A. Chow and J.~Wan, \emph{Small normal curvature and three-manifold topology}, preprint, arXiv:2608.18002, 2026.
+
+\bibitem{Nai81}
+H.~Naitoh, \emph{Isotropic submanifolds with parallel second fundamental form in $P^m(c)$}, Osaka J. Math. \textbf{18} (1981), 427--464.
+
+\bibitem{Pet23}
+A.~Petrunin, \emph{Gromov's tori are optimal}, preprint, arXiv:2304.00886, 2023.
+
+\bibitem{Raf26a}
+M.~Raffaelli, \emph{Normal curvature bounds for immersions into Riemannian domains}, preprint, arXiv:2606.03659, 2026.
+
+\bibitem{Raf26b}
+M.~Raffaelli, \emph{Normal curvature of immersed tori of dimension at most $18$}, preprint, arXiv:2608.13726, 2026.
+
+\end{thebibliography}
+
+\end{document}

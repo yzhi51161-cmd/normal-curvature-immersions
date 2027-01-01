@@ -1,0 +1,882 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!45!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Rcal}{\mathcal{R}}
+
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\BiRic}{BiRic}
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\HS}{HS}
+\DeclareMathOperator{\op}{op}
+
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\title[Normal curvature and fundamental groups of four-manifolds]{Normal curvature bounds, fundamental groups of four-manifolds, and conformal bi-Ricci curvature}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Given a smooth immersion $f \colon M^4 \looparrowright \overline{B}_R(o) \subset \R^N$ of a closed connected four-manifold into a Euclidean ball of radius $R$ in arbitrary codimension, let $\kappa(f)$ denote the maximum of $|A_x(v,v)|$ over all unit tangent vectors, where $A$ is the Euclidean second fundamental form. Answering a problem raised by Chodosh and Li concerning Gromov's minimal normal curvature invariant $C_N(S^2 \times T^2)$, we show that there exists a universal constant $\varepsilon_0 > 0$, independent of $M$, $f$, and $N$, such that $R^2 \kappa(f)^2 \le 7/4 + \varepsilon_0$ implies that $\pi_1(M)$ is virtually free. Consequently,
+\[
+  \frac{7}{4} + \varepsilon_0 \le C_N(S^2 \times T^2)^2 \le \frac{9}{5}
+\]
+for every $N \ge 24$, improving the previously known lower bound $3/2$. Under the additional assumption that the universal cover of the induced metric splits isometrically as $Y^3 \times \R$, we reach the sharp product threshold: $R^2 \kappa(f)^2 < 9/5$ implies that $Y$ is compact and $\pi_1(M)$ is virtually cyclic. Finally, whenever the first normal space $\Ncal_x^1 = \spn\{A_x(v,w) : v, w \in T_x M\}$ has dimension at most three at every point (in particular, whenever $N \le 7$), we prove that $R^2 \kappa(f)^2 \le 7/4$ (and in fact $R \kappa(f) \le 700/529$) guarantees that an explicit radial conformal metric has strictly positive bi-Ricci curvature everywhere, confirming Chodosh and Li's Conjecture~17 in codimension at most three.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+How tightly must a closed smooth manifold bend when it is immersed in a Euclidean ball? Following Gromov and Chodosh--Li~\cite{CL26}, for a smooth immersion $f \colon M^n \looparrowright \overline{B}_R(o) \subset \R^N$ with induced Riemannian metric $g = f^* g_{\mathrm{Eucl}}$ and Euclidean second fundamental form $A(U,V) = (D_U^{\R^N} df(V))^\perp$, we consider the maximal normal curvature
+\[
+  \kappa(f) = \max_{x \in M,\ |v|_g = 1} |A_x(v,v)|
+\]
+and the scale-invariant squared curvature parameter $s(f) = R^2 \kappa(f)^2$. For a fixed closed manifold $M$ and ambient dimension $N$, define
+\[
+  C_N(M) = \inf \bigl\{ \kappa(f) : f \colon M \looparrowright \overline{B}_1^N(0) \text{ is a smooth immersion} \bigr\}.
+\]
+In~\cite{CL26}, Chodosh and Li showed that for any immersion into the unit ball with $\kappa(f)^2 < 3/2$, the radial conformal metric $e^{-3|f|^2} g$ has strictly positive sectional curvature, so that $\pi_1(M)$ is finite by the Bonnet--Myers theorem. Combining this with an explicit immersion into $\R^{2n+2}$, they determined the exact value $C_N(S^{n-1} \times S^1)^2 = 3/2$ for $N \ge 2n+2$ (in particular $N \ge 10$ when $n = 4$).
+
+In dimension four, the product $S^2 \times T^2$ presents a natural next test case. Both $S^3 \times S^1$ and $S^2 \times T^2$ admit metrics of positive scalar curvature, so scalar curvature alone cannot distinguish them, whereas their fundamental groups $\Z$ and $\Z^2$ differ in whether they are virtually free. Chodosh and Li~\cite[Proposition~10 and Section~5]{CL26} constructed immersions of $S^2 \times T^2$ into $\overline{B}_1^N(0)$ for $N \ge 24$ with $\kappa(f)^2 \le 9/5$, establishing
+\[
+  \frac{3}{2} \le C_N(S^2 \times T^2)^2 \le \frac{9}{5} \qquad (N \ge 24),
+\]
+and asked for the exact value of $C_N(S^2 \times T^2)$. They also conjectured~\cite[Conjecture~17]{CL26} that whenever a closed four-manifold immerses into $\overline{B}_1^N(0)$ with $\kappa(f)^2 < 12/7$, the induced metric is conformally equivalent to a metric of positive bi-Ricci curvature, which by Ma~\cite{Ma24} would imply that $\pi_1(M)$ is virtually free.
+
+The main purpose of this paper is to push the arbitrary-codimension topological threshold strictly past $7/4$ (and hence past $12/7$) without first constructing a conformal metric of positive bi-Ricci curvature, and to complement this with a sharp splitting theorem at $9/5$ and an explicit conformal positive bi-Ricci theorem in low first normal dimension. Recall that a group is \emph{virtually free} if it contains a free subgroup of finite index (including finite groups, which contain the trivial subgroup), and \emph{virtually cyclic} if it contains a cyclic subgroup of finite index.
+
+\begin{maintheorem}\label{thm:gap}
+There exists a universal constant $\varepsilon_0 > 0$, independent of $M$, $f$, and $N$, with the following property. Let $M^4$ be a closed connected smooth four-manifold and let $f \colon M \looparrowright \overline{B}_R(o) \subset \R^N$ be a smooth immersion into a Euclidean ball of radius $R > 0$ in arbitrary codimension, where $M$ may be non-orientable and $f$ may have self-intersections. If
+\[
+  R^2 \kappa(f)^2 \le \frac{7}{4} + \varepsilon_0,
+\]
+then $\pi_1(M)$ is virtually free.
+\end{maintheorem}
+
+Since every finite-index subgroup of $\Z^2$ is isomorphic to $\Z^2$ and therefore not free, Theorem~\ref{thm:gap} immediately improves the arbitrary-codimension lower bound for $S^2 \times T^2$.
+
+\begin{corollary}\label{cor:S2T2}
+For every $N \ge 24$,
+\[
+  \frac{7}{4} + \varepsilon_0 \le C_N(S^2 \times T^2)^2 \le \frac{9}{5},
+\]
+and the lower bound $C_N(S^2 \times T^2)^2 \ge 7/4 + \varepsilon_0$ holds in every ambient dimension $N$ that admits an immersion of $S^2 \times T^2$.
+\end{corollary}
+
+In codimension two ($N = 6$), a stronger bound $C_6(S^2 \times T^2)^2 > 12/5$ was recently obtained in~\cite{DT26} using codimension-two structure; in arbitrary codimension, it remains open whether $C_N(S^2 \times T^2)^2 = 9/5$ for $N \ge 24$, and our proof of Theorem~\ref{thm:gap} does not yield an explicit numerical value for $\varepsilon_0$.
+
+The proof of Theorem~\ref{thm:gap} bypasses the standard conformal bi-Ricci approach by introducing an asymmetric weighted bi-Ricci combination. For an ordered orthonormal pair $(\nu, e)$ in $T_x M$, set
+\[
+  \Bcal_\alpha(\nu, e) = \Ric(\nu,\nu) + \alpha \bigl(\Ric(e,e) - K(\nu,e)\bigr),
+\]
+so that $\alpha = 1$ recovers the usual bi-Ricci curvature $\BiRic(\spn\{\nu,e\})$. Fourth- and sixth-order spherical moment identities on the unit tangent sphere $S^3 \subset T_x M$ combine with the Hessian of the squared distance function $\rho = |f|^2/2$ to yield a lower bound for $\Bcal_\alpha$ in terms of a weighted Hessian operator of $h_p = -p \rho$. Optimizing over $\alpha \in [1/3,1]$ selects the unique weight $\alpha = a = 3/5$ and $p = 7$, which pushes the threshold to $s = 7/4$ and leaves a clean six-term nonnegative remainder $Q(\nu,e)$ (Section~\ref{sec:moments}). When a weighted curvature operator $\Rcal_h$ of this form is strictly positive, the second variation of a weighted $\mu$-bubble $\Sigma^3$ in the universal cover absorbs the normal Hessian $h_{\nu\nu}$ identically and yields a three-dimensional spectral Ricci lower bound with coefficient $56/33 < 2$; a self-contained conformal geodesic argument (cf.~\cite{AX24}) then bounds the diameter of every slice component, and a mod-$2$ intersection argument yields a bottleneck property (or uniform diameter bounds on distance-sphere components~\cite{CLL21}), showing that $\pi_1(M)$ is virtually free (Section~\ref{sec:mububble}).
+
+To pass from strict inequality $s < 7/4$ to $s = 7/4$ and then to a uniform gap $7/4 + \varepsilon_0$, we analyze the vanishing of the six-term remainder $Q$. Although pointwise second-order data with $Q = 0$ do exist at $s = 7/4$, they require the Ricci tensor to have a one-dimensional kernel and the four-dimensional Euler density $\Ecal$ to satisfy $\Ecal \ge 49/40$. For a single immersion at $s = 7/4$, this contradicts the Chern--Gauss--Bonnet and Poincar\'e--Hopf theorems on a finite cover, allowing a Morse-function perturbation of the weight (Section~\ref{sec:endpoint}). To obtain a constant $\varepsilon_0$ independent of the immersion and ambient dimension, we instead measure the available improvement on each manifold via a discounted Bellman equation $u - \inf_{|\nu|=1} L_\nu u = V$, whose logarithmic transform $h = h_0 + \frac{3}{4}\log(C-u)$ directly controls $\Rcal_h$. Along a hypothetical contradicting sequence with $s_j \to 7/4$ and $\min u_j \to 0$, Krylov's weak Harnack estimate propagates smallness of $V_j$ to arbitrarily large balls in the universal covers, a shift along a minimizing ray produces a $C^{1,\alpha}$ pointed limit containing a line, Bochner's formula upgrades gradient decay to $L^2_{\mathrm{loc}}$-strong convergence $\nabla^2 \rho_j \to 0$, and the $C^1$ Cheeger--Gromoll splitting theorem of Kunzinger--Ohanyan--Vardabasso~\cite{KOV24} yields a $C^1$ parallel unit vector field. Integrating the Euler form against a cutoff via Cartan's structural equations and the second Bianchi identity yields $\int \varphi \Ecal_j \, dV_{g_j} \to 0$, contradicting the uniform positive lower bound from $11 \times 11$ Gram-matrix compactness (Section~\ref{sec:gap}).
+
+When the universal cover of the original induced metric already splits off a line, we can average the squared position function along the line factor and reach the conjectured optimal threshold $9/5$.
+
+\begin{maintheorem}\label{thm:splitting}
+Let $f \colon M^4 \looparrowright \overline{B}_R(o) \subset \R^N$ be a smooth immersion of a closed connected smooth four-manifold into a Euclidean ball of radius $R > 0$ in arbitrary codimension. Assume that the universal Riemannian cover $(\widetilde{M}, \widetilde{g})$ of the induced metric splits isometrically as $Y^3 \times \R$. If $R^2 \kappa(f)^2 < 9/5$, then $Y$ is compact and $\pi_1(M)$ is virtually cyclic. In particular, this conclusion holds whenever the induced metric has nonnegative Ricci curvature and $R^2 \kappa(f)^2 < 9/5$.
+\end{maintheorem}
+
+Finally, we return to Chodosh and Li's Conjecture~17 on conformal positive bi-Ricci curvature. While arbitrary codimension remains open, we resolve the conjecture with a margin whenever the pointwise first normal space $\Ncal_x^1 = \spn\{A_x(v,w) : v, w \in T_x M\}$ has dimension at most three. Note that $\dim \Ncal_x^1$ is allowed to vary from point to point, and the condition $\dim \Ncal_x^1 \le 3$ is automatic whenever $N \le 7$.
+
+\begin{maintheorem}\label{thm:codim3}
+Let $f \colon M^4 \looparrowright \overline{B}_R(o) \subset \R^N$ be a smooth immersion of a closed smooth four-manifold (possibly non-orientable and with self-intersections), and assume that $\dim \Ncal_x^1 \le 3$ at every point $x \in M$. If $R^2 \kappa(f)^2 \le 7/4$, then the radial conformal metric
+\[
+  \widetilde{g} = \exp\!\left(-\frac{7\sqrt{7}}{8}\frac{|f-o|^2}{R^2}\right) g
+\]
+has strictly positive bi-Ricci curvature at every point and on every tangent two-plane $E \subset T_x M$, with the quantitative bound
+\[
+  \exp\!\left(-\frac{7\sqrt{7}}{8}\frac{|f-o|^2}{R^2}\right) R^2 \BiRic_{\widetilde{g}}(E)
+  > \frac{7}{4}\left(5\sqrt{7} - \frac{529}{40}\right) > 0.
+\]
+More generally, the same radial construction yields a metric of strictly positive bi-Ricci curvature whenever $R \kappa(f) \le 700/529$ (note $(700/529)^2 > 7/4 > 12/7$).
+\end{maintheorem}
+
+The proof of Theorem~\ref{thm:codim3} reduces the radial conformal bi-Ricci lower bound to a pointwise algebraic inequality on symmetric bilinear forms $C \colon \R^4 \times \R^4 \to \R^3$ with $|C(v,v)| \le |v|^2$. Averaging over unit circles in $E$ and $E^\perp$ yields an arbitrary-codimension quadratic lower bound, while the hypothesis $\dim \Ncal_x^1 \le 3$ allows a single $2 \times 2$ singular value decomposition in the unique normal direction orthogonal to the two half-traces $X = \frac{1}{2}\tr_E C$ and $Y = \frac{1}{2}\tr_{E^\perp} C$, reducing the mixed off-diagonal terms to normal-direction projections controlled by positive semidefinite Schur estimates and explicit quartic polynomials (Section~\ref{sec:codim3}).
+
+The paper is organized as follows. Section~\ref{sec:moments} derives the fourth- and sixth-order spherical moment identities, optimizes the weighted bi-Ricci inequality, and records the pointwise sharpness model at $s = 7/4$. Section~\ref{sec:mububble} establishes the weighted $\mu$-bubble slicing criterion, proving the strict $s < 7/4$ case of Theorem~\ref{thm:gap}. Section~\ref{sec:endpoint} computes the curvature and Euler density of vanishing-remainder data, resolves the endpoint $s = 7/4$ for a fixed immersion, and proves $C^{2,\alpha}$ solvability of the discounted Bellman equation. Section~\ref{sec:gap} completes the proof of Theorem~\ref{thm:gap} via Krylov's estimate, $C^1$ splitting, and Bianchi integration by parts. Section~\ref{sec:splitting} proves Theorem~\ref{thm:splitting}, and Section~\ref{sec:codim3} proves Theorem~\ref{thm:codim3}.
+
+\subsection*{Conventions}
+Throughout the paper, sectional curvatures of the unit sphere equal $1$, $\Delta = \diver \nabla$ denotes the analyst's Laplacian, and the mean curvature of a hypersurface is the trace (not average) of its shape operator. By translating and rescaling $f \mapsto (f - o)/R$, the induced metric scales to $R^{-2} g$ while the maximal normal curvature becomes $R \kappa(f)$; we therefore normalize $R = 1$ and $o = 0$ in all proofs below, setting $s = \kappa(f)^2$ and $\rho = |f|^2/2$.
+
+\section{Spherical moments and the weighted bi-Ricci inequality}\label{sec:moments}
+
+We begin by deriving the pointwise algebraic lower bound that underlies both the strict inequality $s < 7/4$ and the gap analysis of Sections~\ref{sec:endpoint}--\ref{sec:gap}. The key idea is to treat the two orthogonal directions $(\nu, e)$ asymmetrically---anticipating that $\nu$ will be the normal to a three-dimensional slice while $e$ will be a tangent direction within it---and to retain the nonnegative spherical-moment deficits so that they cancel the negative terms in the single-direction Ricci identity.
+
+We fix a point $x \in M$ and an ordered $g$-orthonormal pair $(\nu, e)$ in $T_x M$. Let $F = \spn\{\nu, e\}^\perp \subset T_x M$, and write
+\[
+  Z = \frac{1}{2} \tr_g A, \qquad \xi = A(\nu, \nu).
+\]
+For $\alpha \in \R$, recall that $\Bcal_\alpha(\nu, e) = \Ric(\nu,\nu) + \alpha\bigl(\Ric(e,e) - K(\nu,e)\bigr)$, so $\Bcal_1$ is the standard bi-Ricci curvature of $\spn\{\nu,e\}$. Let $V$ be uniformly distributed on the unit sphere $S^3 \subset T_x M$, and define the homogeneous quartic polynomial and its two spherical averages by
+\[
+  P(v) = s|v|^4 - |A(v,v)|^2, \qquad D = \E[P(V)], \qquad W_\nu = \E\bigl[P(V)\ip{V}{\nu}^2\bigr].
+\]
+By definition of $s = \kappa(f)^2$, we have $P(v) \ge 0$ for every $v \in T_x M$, whence $D \ge 0$ and $W_\nu \ge 0$.
+
+\begin{lemma}\label{lem:moments}
+At every point $x \in M$ and for every ordered orthonormal pair $(\nu, e)$ in $T_x M$,
+\begin{align}
+  \Bcal_1(\nu, e) &= 3|Z|^2 - 7s + 6D + \bigl(s - K(F)\bigr), \label{eq:B1-moment}\\
+  \Ric(\nu, \nu) &= 3\ip{Z}{\xi} - 3s - 3D + 24 W_\nu, \label{eq:Ric-moment}
+\end{align}
+and furthermore $K(F) \le s$.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be a standard Gaussian random vector in $(T_x M, g_x) \cong \R^4$, written in polar form as $G = r V$ with $r$ independent of $V$. Since $r^2 \sim \chi^2_4$, we have $\E[r^4] = 4 \cdot 6 = 24$ and $\E[r^6] = 4 \cdot 6 \cdot 8 = 192$. Expanding $|A(G,G)|^2$ in an orthonormal basis $\{e_1,e_2,e_3,e_4\}$ and contracting the four indices by Wick's formula yields
+\[
+  24(s - D) = \E\bigl[|A(G,G)|^2\bigr] = 4|Z|^2 + 2|A|^2,
+\]
+where $|A|^2 = \sum_{i,j=1}^4 |A(e_i,e_j)|^2$. By the Gauss equation, $\Scal = 4|Z|^2 - |A|^2$. Among the six sectional curvatures of the orthonormal frame, $\Bcal_1(\nu, e)$ omits only $K(F)$, so $\Bcal_1(\nu, e) = \frac{1}{2}\Scal - K(F) = 2|Z|^2 - \frac{1}{2}|A|^2 - K(F)$. Eliminating $|A|^2$ via the fourth-moment identity gives~\eqref{eq:B1-moment}. If $\{u, w\}$ is an orthonormal basis of $F$, then $K(F) = \ip{A(u,u)}{A(w,w)} - |A(u,w)|^2 \le |A(u,u)||A(w,w)| \le s$.
+
+For~\eqref{eq:Ric-moment}, let $\Delta_v$ denote the Euclidean Laplacian on $T_x M$. Integrating by parts twice along $\nu$ for the standard Gaussian measure gives
+\[
+  192 W_\nu = \E\bigl[P(G)\ip{G}{\nu}^2\bigr] = 24 D + \E\bigl[\partial_{\nu\nu}^2 P(G)\bigr].
+\]
+Writing $P(v) = U(v,v,v,v)$ for a completely symmetric $4$-linear form $U$, both $\E[\partial_{\nu\nu}^2 P(G)]$ and $\Delta_v P(\nu)$ equal $12 \sum_{i=1}^4 U(\nu,\nu,e_i,e_i)$, so $192 W_\nu = 24 D + \Delta_v P(\nu)$. Direct differentiation of $P(v) = s|v|^4 - |A(v,v)|^2$ at $v = \nu$ gives
+\[
+  \Delta_v P(\nu) = 24s - 8\ip{Z}{\xi} - 8 \sum_{i=1}^4 |A(\nu, e_i)|^2.
+\]
+On the other hand, the Gauss equation reads $\Ric(\nu,\nu) = 2\ip{Z}{\xi} - \sum_{i=1}^4 |A(\nu, e_i)|^2$ (note that the $e_1 = \nu$ term contributes $|\xi|^2 - |\xi|^2 = 0$). Eliminating $\sum_{i=1}^4 |A(\nu, e_i)|^2$ between the last two identities yields~\eqref{eq:Ric-moment}.
+\end{proof}
+
+We now couple Lemma~\ref{lem:moments} with the position function $\rho = |f|^2/2$. Identifying tangent vectors with their images under $df$, the Gauss formula gives
+\begin{equation}\label{eq:rho-derivs}
+  \nabla \rho = f^\top, \qquad \nabla^2 \rho = g + \ip{f}{A}, \qquad \Delta \rho = 4 + 2\ip{f}{Z}.
+\end{equation}
+The tangential part of $f$ is controlled by the boundary distance $1 - |f|^2$ via geodesic integration.
+
+\begin{lemma}\label{lem:position-grad}
+Assume $s \le 44/25 < 16/9$, and set $b_0 = \sqrt{44/25} - 1 < 1/3$. Then at every point of $M$,
+\begin{equation}\label{eq:pos-grad}
+  |f^\top|^2 \le b_0 (1 - |f|^2),
+\end{equation}
+and consequently $1 - |f|^2 - 3|f^\top|^2 \ge (1 - 3b_0)(1 - |f|^2) \ge 0$. More precisely, $|f^\top|^2 \le (\sqrt{s} - 1)(1 - |f|^2)$ whenever $\sqrt{s} > 1$, whereas $f^\top \equiv 0$ whenever $s \le 1$.
+\end{lemma}
+
+\begin{proof}
+Let $b = |\nabla \rho| = |f^\top|$. If $b = 0$, the bound is trivial. Otherwise let $\gamma$ be the unit-speed geodesic starting at $x$ with initial velocity $\nabla \rho(x)/b$; because $M$ is closed, $\gamma$ is defined for all time (no minimizing property is needed). Along $\gamma$, \eqref{eq:rho-derivs} and $|f| \le 1$ give $\rho'' = 1 + \ip{f}{A(\gamma',\gamma')} \ge 1 - \sqrt{s}$. If $s \le 1$, then $\rho'' \ge 0$ implies $\rho(t) \ge \rho(0) + bt \to \infty$, contradicting $\rho \le 1/2$, so $b = 0$ identically (and in particular every $s \le 44/25$ satisfies~\eqref{eq:pos-grad} with $b_0 > 0$). When $\sqrt{s} > 1$, setting $t_0 = b/(\sqrt{s} - 1)$ and integrating twice gives
+\[
+  \frac{1}{2} \ge \rho(t_0) \ge \rho(0) + b t_0 - \frac{\sqrt{s} - 1}{2} t_0^2 = \frac{|f|^2}{2} + \frac{b^2}{2(\sqrt{s} - 1)},
+\]
+which rearranges to $b^2 \le (\sqrt{s} - 1)(1 - |f|^2)$. For $s \le 44/25$, we have $\sqrt{s} - 1 \le b_0 < 1/3$, yielding $1 - |f|^2 - 3|f^\top|^2 \ge (1 - 3b_0)(1 - |f|^2) \ge 0$.
+\end{proof}
+
+To motivate the choice of weight $a = 3/5$, consider any $\alpha \in [1/3, 1]$ and $h_p = -p \rho$. Forming $\Bcal_\alpha = \alpha \Bcal_1 + (1-\alpha)\Ric(\nu,\nu)$ from~\eqref{eq:B1-moment}--\eqref{eq:Ric-moment}, setting $m = Z + \frac{1-\alpha}{2\alpha}\xi$, and using $|\xi|^2 \le s$, $K(F) \le s$, and $W_\nu \ge 0$, we obtain
+\[
+  \Bcal_\alpha \ge 3\alpha |m|^2 - \frac{3 + 6\alpha + 19\alpha^2}{4\alpha} s + (9\alpha - 3) D.
+\]
+Completing the square to $3\alpha |m + \frac{p}{3} f^\perp|^2$ and applying~\eqref{eq:rho-derivs} gives
+\[
+  \Bcal_\alpha \ge \alpha \Delta h_p + (1-\alpha)\nabla^2 h_p(\nu,\nu) + \frac{\alpha p^2}{3}(1 - |f^\perp|^2) + p(1 + 3\alpha) - \frac{\alpha p^2}{3} - \frac{3 + 6\alpha + 19\alpha^2}{4\alpha} s.
+\]
+For fixed $\alpha$, the constant term is maximized at $p = 3(1+3\alpha)/(2\alpha)$, where it changes sign at
+\[
+  S(\alpha) = \frac{3(1+3\alpha)^2}{3 + 6\alpha + 19\alpha^2}, \qquad \frac{7}{4} - S(\alpha) = \frac{(5\alpha - 3)^2}{4(3 + 6\alpha + 19\alpha^2)}.
+\]
+Thus $S(\alpha)$ achieves its unique global maximum $7/4$ at $\alpha = a := 3/5$, with corresponding multiplier $p = 7$.
+
+Fixing $a = 3/5$, $s_* = 7/4$, and $h_0 = -7\rho$, we define for any $C^2$ function $h$ on $M$ and any ordered orthonormal pair $(\nu, e)$ the weighted curvature quantity
+\begin{equation}\label{eq:Rh-def}
+  \Rcal_h(\nu, e) = \Bcal_a(\nu, e) - a \Delta h - (1-a) \nabla^2 h(\nu, \nu) - \frac{4}{5}|\nabla h|^2.
+\end{equation}
+
+\begin{proposition}[Six-term remainder identity]\label{prop:six-term}
+For every smooth immersion $f \colon M^4 \looparrowright \overline{B}_1^N(0)$ and every ordered orthonormal pair $(\nu, e)$ at $x \in M$,
+\begin{equation}\label{eq:six-term}
+  \Rcal_{h_0}(\nu, e) = -\frac{28}{5}(s - s_*) + \frac{1}{5} Q(\nu, e),
+\end{equation}
+where the remainder $Q(\nu, e)$ is given by
+\begin{align*}
+  Q(\nu, e) ={}& |3Z + \xi + 7 f^\perp|^2 + 49\bigl(1 - |f|^2 - 3|f^\top|^2\bigr) \\
+  &+ \bigl(s - |\xi|^2\bigr) + 3\bigl(s - K(F)\bigr) + 12 D + 48 W_\nu.
+\end{align*}
+In particular, whenever $s \le 44/25$, all six terms of $Q(\nu, e)$ are nonnegative everywhere; if $s < 7/4$, then $\Rcal_{h_0}(\nu, e) \ge (49 - 28s)/5 > 0$ everywhere.
+\end{proposition}
+
+\begin{proof}
+Multiplying~\eqref{eq:B1-moment} by $3$ and~\eqref{eq:Ric-moment} by $2$ gives
+\[
+  5 \Bcal_a(\nu, e) = 9|Z|^2 + 6\ip{Z}{\xi} - 27 s + 3(s - K(F)) + 12 D + 48 W_\nu.
+\]
+From~\eqref{eq:rho-derivs} and $h_0 = -7\rho$, we have
+\[
+  3\Delta h_0 + 2\nabla^2 h_0(\nu,\nu) + 4|\nabla h_0|^2 = -98 - 14\ip{f^\perp}{3Z + \xi} + 196 |f^\top|^2.
+\]
+Subtracting this from $5\Bcal_a(\nu, e) - (49 - 28s)$ and writing $9|Z|^2 + 6\ip{Z}{\xi} + |\xi|^2 = |3Z + \xi|^2$ together with $|f|^2 = |f^\perp|^2 + |f^\top|^2$ yields
+\begin{align*}
+  5\Rcal_{h_0}(\nu, e) - (49 - 28s)
+  &= |3Z + \xi|^2 + 14\ip{f^\perp}{3Z + \xi} + 49|f^\perp|^2 + 49(1 - |f^\perp|^2 - 4|f^\top|^2) \\
+  &\quad + (s - |\xi|^2) + 3(s - K(F)) + 12 D + 48 W_\nu \\
+  &= Q(\nu, e),
+\end{align*}
+which is~\eqref{eq:six-term}. Nonnegativity of all six terms for $s \le 44/25$ follows from Lemma~\ref{lem:moments} and Lemma~\ref{lem:position-grad}.
+\end{proof}
+
+\begin{example}[Pointwise sharpness at $s = 7/4$]\label{ex:pointwise-model}
+The algebraic bound~\eqref{eq:six-term} cannot be improved pointwise without invoking global geometry. Indeed, fix a unit normal vector $n$, set $f = n$, and choose vectors $u, v \in n^\perp$ with $|u|^2 = |v|^2 = 3/4$ and $\ip{u}{v} = 1/20$. Putting $w = -\frac{1}{6}(5u + 3v)$, direct computation gives $|w|^2 = 3/4$. Set $(u_1, u_2, u_3, u_4) = (u, v, w, w)$ and $A_{ii} = -n + u_i$. In sufficiently high codimension, choose mutually orthogonal off-diagonal vectors $A_{ij} = A_{ji}$ ($i < j$) orthogonal to $\spn\{n, u, v\}$ with $|A_{ij}|^2 = \frac{1}{2}(\frac{3}{4} - \ip{u_i}{u_j})$. Expanding $|A(\zeta,\zeta)|^2$ gives $|A(\zeta,\zeta)|^2 = \frac{7}{4}|\zeta|^4$ identically; for $(\nu, e) = (e_1, e_2)$, we obtain $A_{34} = 0$, $K_{34} = 7/4$, $3Z + A_{11} = -7n$, $\nabla \rho = 0$, and $\nabla^2 \rho = 0$, so all six terms of $Q(\nu, e)$ vanish simultaneously.
+\end{example}
+
+\section{Weighted \texorpdfstring{$\mu$}{mu}-bubbles and the slicing criterion}\label{sec:mububble}
+
+Proposition~\ref{prop:six-term} yields a strictly positive weighted curvature operator $\Rcal_h$ whenever $s < 7/4$ (with $h = h_0$). In this section we show that the existence of \emph{any} smooth function $h$ on $M$ with $\Rcal_h > 0$ already implies that $\pi_1(M)$ is virtually free. This immediately establishes the strict case $s < 7/4$ of Theorem~\ref{thm:gap}, and serves as the geometric engine for the endpoint and gap arguments in Sections~\ref{sec:endpoint}--\ref{sec:gap}.
+
+\begin{proposition}[Slicing criterion]\label{prop:slicing}
+Let $(M^4, g)$ be a closed connected smooth Riemannian four-manifold (possibly non-orientable). If there exists $h \in C^\infty(M)$ such that $\Rcal_h(\nu, e) \ge c > 0$ for every point $x \in M$ and every ordered orthonormal pair $(\nu, e)$ in $T_x M$, then $\pi_1(M)$ is virtually free.
+\end{proposition}
+
+The proof proceeds in three steps: we first derive a three-dimensional spectral Ricci lower bound and diameter estimate on stable weighted $\mu$-bubbles, then construct a separating hypersurface inside fixed-width metric shells of the universal cover $X$, and finally use mod-$2$ intersection numbers on $X$ to deduce that $X$ satisfies Manning's bottleneck property (and equivalently uniform diameter bounds on distance-sphere components).
+
+\subsection{Second variation and spectral diameter of stable weighted slices}
+
+Working on a Riemannian covering space of $M$ (with $g$ and $h$ pulled back), consider a compact band with smooth prescribing function $d$ and fixed reference set $\Omega_0$. For Caccioppoli sets $\Omega$ whose symmetric difference with $\Omega_0$ is compactly contained in the interior of the band, consider the weighted $\mu$-bubble functional
+\begin{equation}\label{eq:mububble-func}
+  \Fcal(\Omega) = \int_{\partial^* \Omega} e^h \, dA - \int (\chi_\Omega - \chi_{\Omega_0}) d \, e^h \, dV.
+\end{equation}
+Let $\Sigma$ be a closed connected component of a smooth stable critical boundary $\partial \Omega$. Denote by $\nu$ the outward unit normal to $\Sigma$, by $T(U, V) = \ip{\nabla_U \nu}{V}$ its shape operator, and by $H = \tr_\Sigma T$ its mean curvature. Write $z = \ip{\nabla h}{\nu}$ and $h_{\nu\nu} = \nabla^2 h(\nu,\nu)$.
+
+Under a normal variation with speed $\phi \nu$ supported near $\Sigma$, we have $\dot{dA} = H \phi \, dA$, so the first variation $\delta \Fcal = \int_\Sigma e^h (H + z - d)\phi \, dA$ yields the Euler--Lagrange equation $H + z = d$. Along this variation, $\dot{\nu} = -\nabla_\Sigma \phi$, $\dot{H} = -\Delta_\Sigma \phi - (|T|^2 + \Ric(\nu,\nu))\phi$, $\dot{z} = \phi h_{\nu\nu} - \ip{\nabla_\Sigma h}{\nabla_\Sigma \phi}$, and $\dot{d} = \phi \, \partial_\nu d$ (agreeing with the sign convention in~\cite[Section~4]{CLMS24}). Differentiating $H + z - d$ at a critical point and integrating by parts against $e^h \phi$, stability gives
+\begin{equation}\label{eq:stability}
+  \int_\Sigma e^h |\nabla_\Sigma \phi|^2 \ge \int_\Sigma e^h \bigl(\Ric(\nu,\nu) + |T|^2 - h_{\nu\nu} + \partial_\nu d\bigr) \phi^2
+\end{equation}
+for every $\phi \in C^\infty(\Sigma)$.
+
+\begin{lemma}[Spectral Ricci bound and diameter]\label{lem:spectral-diam}
+Suppose $\Rcal_h(\nu, e) \ge c > 0$ everywhere and $|\nabla d| \le (c + a d^2)/2$ on $\Sigma$, where $a = 3/5$. Let $\lambda_\Sigma(x)$ be the smallest eigenvalue of $\Ric_\Sigma$ at $x \in \Sigma$. Then for every $v \in C^\infty(\Sigma)$,
+\begin{equation}\label{eq:spectral-op}
+  \int_\Sigma \left(\frac{56}{33} |\nabla_\Sigma v|^2 + \lambda_\Sigma v^2\right) dA \ge \frac{c}{2a} \int_\Sigma v^2 \, dA,
+\end{equation}
+and the intrinsic diameter of $\Sigma$ satisfies
+\begin{equation}\label{eq:diam-bound}
+  \diam_\Sigma(\Sigma) \le D_0 := 2\pi \sqrt{\frac{a}{c}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substituting $\phi = e^{-h/2} v$ into~\eqref{eq:stability} removes the area weight on the left-hand side:
+\[
+  \int_\Sigma e^h |\nabla_\Sigma \phi|^2 = \int_\Sigma \left(|\nabla_\Sigma v|^2 + \left(\frac{1}{2}\Delta_\Sigma h + \frac{1}{4}|\nabla_\Sigma h|^2\right) v^2\right) dA.
+\]
+At each point of $\Sigma$, pick a unit eigenvector $e \in T_x \Sigma$ realizing $\lambda_\Sigma = \Ric_\Sigma(e,e)$ (no smooth choice of $e$ is needed). The Gauss equation and the restriction identity for the Laplacian give
+\[
+  \Ric(\nu,\nu) + a \lambda_\Sigma = \Bcal_a(\nu, e) + a H T(e,e) - a|Te|^2, \qquad \Delta h - h_{\nu\nu} = \Delta_\Sigma h + H z.
+\]
+Adding $a \int_\Sigma \lambda_\Sigma v^2 \, dA$ to both sides of~\eqref{eq:stability} and substituting $\Bcal_a(\nu, e) \ge c + a \Delta h + (1-a) h_{\nu\nu} + \frac{4}{5}|\nabla h|^2$, the normal Hessian term $h_{\nu\nu}$ cancels identically:
+\[
+  a \Delta h + (1-a) h_{\nu\nu} - h_{\nu\nu} = a(\Delta_\Sigma h + H z).
+\]
+To absorb the second fundamental form, set $t = T(e,e)$. In an orthonormal basis of $T_x \Sigma$ beginning with $e$, the remaining $2 \times 2$ symmetric block of $T$ has trace $H - t$, so $|T|^2 - |Te|^2 + H t \ge \frac{1}{2}(H - t)^2 + H t = \frac{1}{2} H^2 + \frac{1}{2} t^2 \ge \frac{1}{2} H^2$. Multiplying by $a$, adding $(1-a)|T|^2 \ge 0$, and using $H + z = d$ together with $|\nabla h|^2 = |\nabla_\Sigma h|^2 + z^2$, we obtain
+\[
+  |T|^2 - a|Te|^2 + a H t + a H z + \frac{4}{5} z^2 \ge \frac{a}{2} d^2 + \left(\frac{4}{5} - \frac{a}{2}\right) z^2 \ge \frac{a}{2} d^2.
+\]
+Collecting the tangential derivatives of $h$ (with $a - \frac{1}{2} = \frac{1}{10}$ and $\frac{4}{5} - \frac{1}{4} = \frac{11}{20}$) and bounding $\partial_\nu d \ge -|\nabla d|$ yields
+\[
+  \int_\Sigma \bigl(|\nabla_\Sigma v|^2 + a \lambda_\Sigma v^2\bigr)
+  \ge \int_\Sigma \left(c + \frac{a}{2} d^2 - |\nabla d| + \frac{1}{10}\Delta_\Sigma h + \frac{11}{20}|\nabla_\Sigma h|^2\right) v^2.
+\]
+Integrating the $\Delta_\Sigma h$ term by parts and completing the square gives
+\[
+  \int_\Sigma \left(\frac{1}{10}\Delta_\Sigma h + \frac{11}{20}|\nabla_\Sigma h|^2\right) v^2
+  = \frac{11}{20}\int_\Sigma \left|v \nabla_\Sigma h - \frac{2}{11}\nabla_\Sigma v\right|^2 - \frac{1}{55}\int_\Sigma |\nabla_\Sigma v|^2,
+\]
+since $(1/10)^2 / (11/20) = 1/55$. Moving the last term to the left, dividing by $a = 3/5$, and noting that $(1 + 1/55)/(3/5) = 56/33$ while $c + \frac{a}{2}d^2 - |\nabla d| \ge c/2$, we arrive at~\eqref{eq:spectral-op}.
+
+The diameter bound~\eqref{eq:diam-bound} follows from~\cite[Theorem~1 and Remark~1]{AX24} (cf.~\cite{SY97}) since $\gamma := 56/33 < 2$; for completeness we include the short conformal-geodesic proof. Put $k = c/(2a)$ and choose for any $\epsilon \in (0, k)$ a smooth function $V_\epsilon$ on $\Sigma$ with $\lambda_\Sigma - \epsilon \le V_\epsilon \le \lambda_\Sigma$. Let $u > 0$ be a first eigenfunction of $-\gamma \Delta_\Sigma + V_\epsilon$ on $\Sigma$, and set $w = \gamma \log u$. Then
+\[
+  \Delta_\Sigma w \le \lambda_\Sigma - k + \epsilon - \frac{|\nabla_\Sigma w|^2}{\gamma}.
+\]
+Given any two points in $\Sigma$, join them by a minimizing geodesic for the conformal metric $\widehat{g} = e^{2w} g_\Sigma$, parameterized by $g_\Sigma$-arclength $s_0 \in [0, \ell]$ with $g_\Sigma$-unit tangent $Y$. Writing primes for derivatives along the curve, the geodesic equation $\widehat{\nabla}_{e^{-w}Y}(e^{-w}Y) = 0$ gives $\nabla_Y^\Sigma Y = \nabla_\Sigma w - w' Y$. Hence $w'' = \nabla_\Sigma^2 w(Y,Y) + |\nabla_\Sigma w|^2 - (w')^2$, and in dimension three the conformal Ricci formula simplifies with exact cancellation of the gradient terms to
+\[
+  \widehat{\Ric}(Y,Y) = \Ric_\Sigma(Y,Y) - \nabla_\Sigma^2 w(Y,Y) - \Delta_\Sigma w + (w')^2 - |\nabla_\Sigma w|^2 = \Ric_\Sigma(Y,Y) - w'' - \Delta_\Sigma w.
+\]
+We choose two $\widehat{g}$-orthonormal parallel normal fields along the geodesic (which exist without requiring orientability of $\Sigma$) and test the $\widehat{g}$-index form with $\psi = e^{w/2}\eta$, where $\eta \in C^\infty([0,\ell])$ vanishes at $0$ and $\ell$. Changing variables via $d\widehat{s} = e^w \, ds_0$, summing the two normal directions, integrating $\int w'' \eta^2 = -2 \int w' \eta \eta'$, and using $\frac{1}{2}(w')^2 \le |\nabla_\Sigma w|^2/\gamma$ (as $\gamma < 2$), we find
+\[
+  0 \le \int_0^\ell e^{-w}\bigl(2(\psi')^2 - \widehat{\Ric}(Y,Y)\psi^2\bigr)\, ds_0 \le \int_0^\ell \bigl(2(\eta')^2 - (k - \epsilon)\eta^2\bigr)\, ds_0.
+\]
+Taking $\eta(s_0) = \sin(\pi s_0/\ell)$ gives $\ell \le \pi\sqrt{2/(k-\epsilon)}$. Since $d_\Sigma$ between the endpoints is at most $\ell$, letting $\epsilon \downarrow 0$ yields~\eqref{eq:diam-bound}.
+\end{proof}
+
+\subsection{Shell construction and mod-\texorpdfstring{$2$}{2} separation on the universal cover}
+
+To prove Proposition~\ref{prop:slicing}, we may assume that $\pi_1(M)$ is infinite. Let $X$ denote the universal Riemannian cover of $(M, g)$ with the pulled-back metric and weight $h$; then $X$ is complete, noncompact, and simply connected, and satisfies $\Rcal_h \ge c > 0$.
+
+\begin{lemma}[Shell separation]\label{lem:shell}
+Set $L = 4\pi/\sqrt{ac}$. For every $x \in X$ and every $r > 2L$, there exists a bounded open subset $\Omega \subset X$ with smooth boundary such that
+\[
+  \overline{B}_{r-2L}(x) \subset \Omega \qquad \text{and} \qquad \overline{\Omega} \subset B_r(x),
+\]
+and every connected component $\Sigma$ of $\partial \Omega$ satisfies $\diam_\Sigma(\Sigma) \le D_0 = 2\pi\sqrt{a/c}$.
+\end{lemma}
+
+\begin{proof}
+We write $r_x = d_X(x, \cdot)$. By~\cite[Theorem~1]{AFLR07}, there exists a smooth function $q$ on $X$ with $|q - r_x| < L/8$ and $|\nabla q| \le 2$. By Sard's theorem applied to the union of the critical values of $q$ and their shift by $-L$, we may pick $\tau \in (r - 7L/4, r - 5L/4)$ such that both $\tau$ and $\tau + L$ are regular values of $q$. Because $q(x) < L/8 < r - 7L/4 < \tau$ and $q$ is unbounded above on noncompact complete $X$, both boundary hypersurfaces $\{q = \tau\}$ and $\{q = \tau + L\}$ are nonempty. By the Hopf--Rinow theorem, the band $W_0 = \{\tau \le q \le \tau + L\}$ is compact and satisfies
+\[
+  W_0 \subset \{r - 15L/8 < r_x < r - L/8\} \subset \{r - 2L < r_x < r\}.
+\]
+On the interior of $W_0$, define
+\[
+  d = \sqrt{\frac{c}{a}} \cot\!\left(\frac{\sqrt{ac}}{4}(q - \tau)\right),
+\]
+which tends to $+\infty$ on the inner boundary $\{q = \tau\}$ and to $-\infty$ on the outer boundary $\{q = \tau + L\}$, and obeys $|\nabla d| = \frac{1}{4}(c + a d^2)|\nabla q| \le \frac{1}{2}(c + a d^2)$.
+
+On each connected component of $W_0$ meeting both $\{q = \tau\}$ and $\{q = \tau + L\}$, take a regular sublevel set near $\{q = \tau\}$ as reference set $\Omega_0$. By the weighted $\mu$-bubble existence and regularity theory in dimension four~\cite[Section~3, Proposition~12]{CL20}, the functional~\eqref{eq:mububble-func} admits a smooth minimizer $\Omega_{\mathrm{loc}}$ that contains a neighborhood of the inner boundary and is disjoint from a neighborhood of the outer boundary. For any component of $W_0$ meeting only $\{q = \tau\}$, take the entire component; for any component meeting only $\{q = \tau + L\}$, take the empty set. (A boundaryless component of $W_0$ would be a compact clopen subset of connected noncompact $X$, which is impossible.) Gluing with $\{q < \tau\}$ inside and $\{q > \tau + L\}$ outside introduces no new boundary. Taking the smooth open representative $\Omega$ gives $\overline{B}_{r-2L}(x) \subset \{q < \tau\} \subset \Omega$ and $\overline{\Omega} \subset \{q \le \tau + L\} \subset B_r(x)$. Every component $\Sigma$ of $\partial \Omega$ lies in the interior of $W_0$ and is a closed stable critical hypersurface, so Lemma~\ref{lem:spectral-diam} yields $\diam_\Sigma(\Sigma) \le D_0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:slicing}]
+Assume $\pi_1(M)$ is infinite and let $X$ be the universal cover. Let $x, y \in X$ satisfy $d_X(x, y) = 2r$, and choose a minimizing geodesic $\gamma$ from $x$ to $y$ with midpoint $m$. If $r \le 2L$, then every path from $x$ to $y$ passes through $x$, which lies within distance $2L$ of $m$.
+
+Suppose now that $r > 2L$, and apply Lemma~\ref{lem:shell} centered at $x$ with radius $r$ to obtain a bounded smooth open set $\Omega$ with $\overline{B}_{r-2L}(x) \subset \Omega$ and $\overline{\Omega} \subset B_r(x)$. Then $x \in \Omega$ while $y \notin \overline{\Omega}$. Any smooth path from $x$ to $y$ transverse to $\partial \Omega$ crosses $\partial \Omega$ an odd number of times; since $\partial \Omega$ is compact and has finitely many connected components, some component $\Sigma$ intersects this path an odd number of times. Because $X$ is simply connected, any two paths from $x$ to $y$ are homotopic relative to endpoints. Approximating a homotopy between two transverse paths so that it is transverse to $\Sigma$ shows that the preimage of $\Sigma$ is a compact $1$-manifold whose boundary lies in the two paths, hence has even cardinality; thus every transverse path from $x$ to $y$ meets $\Sigma$ an odd number of times. If a continuous path from $x$ to $y$ missed $\Sigma$, it would remain at positive distance from compact $\Sigma$ and could be approximated by a smooth transverse path still avoiding $\Sigma$, a contradiction. Therefore \emph{every} continuous path from $x$ to $y$ meets this fixed component $\Sigma$ (see Figure~\ref{fig:separator}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{separator.pdf}
+  \caption{Separation in the shell $r - 2L < d_X(x, \cdot) < r$: both the minimizing geodesic and any competing path from $x$ to $y$ meet the same boundary component $\Sigma$ of diameter at most $D_0$.}
+  \label{fig:separator}
+\end{figure}
+
+In particular, $\gamma$ meets $\Sigma$ at some point $P$, which lies in $\{r - 2L < d_X(x, \cdot) < r\}$ and therefore satisfies $d_X(P, m) < 2L$. Any other continuous path from $x$ to $y$ meets $\Sigma$ at some point $Q$, so
+\[
+  d_X(m, Q) \le d_X(m, P) + d_\Sigma(P, Q) \le 2L + D_0.
+\]
+Hence $X$ satisfies Manning's bottleneck property~\cite[Theorem~4.6]{Man05} with constant $2L + D_0 + 1$, and is therefore quasi-isometric to a tree. Since $\pi_1(M)$ acts properly discontinuously and cocompactly by isometries on $X$, the \v{S}varc--Milnor lemma shows that $\pi_1(M)$ is finitely generated and quasi-isometric to a tree, whence $\pi_1(M)$ is virtually free by~\cite[Theorem~4.7, (B2) and (A3)]{Ant11}.
+\end{proof}
+
+\begin{remark}\label{rem:cll}
+The same mod-$2$ separation yields uniform diameter bounds on connected components of distance spheres: for any component $C$ of $\{r_x = r\}$ with $r > 2L$, pick $y_0 \in C$ and let $\Sigma \subset \partial \Omega$ be the component separating $x$ from $y_0$. Since $C$ is connected and disjoint from $\Sigma$, it lies in a single connected component of $X \setminus \Sigma$, so the minimizing geodesic from $x$ to every $y \in C$ hits $\Sigma$, yielding $\diam_X(C) \le 4L + D_0$. Passing to the orientation double cover if needed, this also implies virtual freeness via~\cite[Proposition~8 and Corollary~14]{CLL21}.
+\end{remark}
+
+\section{Endpoint rigidity at \texorpdfstring{$s = 7/4$}{s = 7/4} and the discounted Bellman equation}\label{sec:endpoint}
+
+Combining Proposition~\ref{prop:six-term} with Proposition~\ref{prop:slicing} immediately yields Theorem~\ref{thm:gap} under the strict bound $s < 7/4$. To cross the endpoint $s_* = 7/4$, we examine the intrinsic geometry dictated by vanishing of the six-term remainder $Q$ and then set up an elliptic Bellman equation that quantifies how much strict positivity can be extracted from $Q$.
+
+\subsection{Intrinsic curvature and Euler density of vanishing-remainder data}
+
+In local oriented orthonormal coframes on a Riemannian four-manifold, write $\Omega_{ij}$ for the curvature $2$-forms ($\Omega_{ij}(e_k, e_l) = R(e_k, e_l, e_j, e_i) = R_{ij,kl}$ with $R_{ij,ij} = K_{ij}$) and define the unnormalized Euler density $\Ecal$ by
+\[
+  \Ecal \, d\mathrm{vol} = \Omega_{12} \wedge \Omega_{34} - \Omega_{13} \wedge \Omega_{24} + \Omega_{14} \wedge \Omega_{23}.
+\]
+The scalar $\Ecal$ is independent of the local orientation and frame choice, and the four-dimensional Chern--Gauss--Bonnet theorem reads $\chi(M) = \frac{1}{4\pi^2} \int_M \Ecal \, d\mathrm{vol}$.
+
+\begin{lemma}[Pointwise rigidity at $Q = 0$]\label{lem:Q0-euler}
+Suppose $s = s_* = 7/4$, and suppose that at a point $x \in M$ there exists an orthonormal frame $(e_1, e_2, e_3, e_4)$ for which $(\nu, e) = (e_1, e_2)$ satisfies $Q(\nu, e) = 0$ and $\nabla^2 \rho(x) = 0$. Then in this frame,
+\begin{equation}\label{eq:Q0-ric-euler}
+  \Ric = \diag\!\left(0,\, \frac{7}{10},\, \frac{7}{5},\, \frac{7}{5}\right) \qquad \text{and} \qquad \Ecal \ge \frac{49}{40}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $Q = 0$, it follows from Lemma~\ref{lem:position-grad} that $|f| = 1$ and $f^\top = 0$. Writing $A_{ij} = -f \delta_{ij} + T_{ij}$, the hypothesis $\nabla^2 \rho = g + \ip{f}{A} = 0$ implies $T_{ij} \perp f$ for all $i, j$. Because $D = 0$ and $P \ge 0$, continuity yields $|A(v,v)|^2 = s|v|^4$ for every $v \in T_x M$. In particular, $|A_{ii}|^2 = 7/4$, so $|T_{ii}|^2 = 3/4$. From $K_{34} = \ip{A_{33}}{A_{44}} - |A_{34}|^2 = s$ and $|A_{33}| = |A_{44}| = \sqrt{s}$, equality in Cauchy--Schwarz gives $A_{33} = A_{44}$ and $A_{34} = 0$.
+
+We set $x_1 = T_{11}$, $x_2 = T_{22}$, and $x_3 = T_{33} = T_{44}$, so $|x_1|^2 = |x_2|^2 = |x_3|^2 = 3/4$. The vanishing of $3Z + \xi + 7f$ reduces to $5x_1 + 3x_2 + 6x_3 = 0$. Taking squared norms of $5x_1 + 3x_2 = -6x_3$, $5x_1 + 6x_3 = -3x_2$, and $3x_2 + 6x_3 = -5x_1$ uniquely determines the pairwise inner products:
+\[
+  \ip{x_1}{x_2} = \frac{1}{20}, \qquad \ip{x_1}{x_3} = -\frac{13}{20}, \qquad \ip{x_2}{x_3} = -\frac{5}{12}.
+\]
+Notice that each pair of distinct vectors among $\{x_1, x_2, x_3\}$ is linearly independent (since $|\ip{x_a}{x_b}| < 3/4$), and therefore spans the same two-dimensional subspace of $f^\perp$.
+
+Comparing the coefficients of $v_i^3 v_j$ and $v_i^2 v_j^2$ in the polynomial identity $|A(v,v)|^2 = s|v|^4$ shows that $A_{ij} \perp A_{ii}, A_{jj}$ and $2\ip{A_{ii}}{A_{jj}} + 4|A_{ij}|^2 = 2s$ for all $i \ne j$, whence
+\[
+  K_{ij} = \ip{A_{ii}}{A_{jj}} - |A_{ij}|^2 = \frac{1}{2}\bigl(3\ip{A_{ii}}{A_{jj}} - s\bigr).
+\]
+Furthermore, since $A_{34} = 0$ and for every other pair $i \ne j$ the pair $\{T_{ii}, T_{jj}\}$ spans $\spn\{x_1, x_2, x_3\}$, each off-diagonal vector $A_{ij}$ ($i \ne j$) is orthogonal to $f$ and to all diagonal vectors $A_{kk}$. Comparing the $v_i^2 v_j v_k$ terms (with $i, j, k$ distinct) gives $2\ip{A_{ij}}{A_{ik}} = -\ip{A_{ii}}{A_{jk}} = 0$, so every curvature component $R_{ij,ik}$ with three distinct indices vanishes. Using $\ip{A_{ii}}{A_{jj}} = 1 + \ip{T_{ii}}{T_{jj}}$, we compute
+\[
+  K_{12} = \frac{7}{10}, \qquad K_{13} = K_{14} = -\frac{7}{20}, \qquad K_{23} = K_{24} = 0, \qquad K_{34} = \frac{7}{4},
+\]
+which yields $\Ric = \diag(0, 7/10, 7/5, 7/5)$. Finally, because all three-index curvature components vanish, expanding the wedge product defining $\Ecal$ leaves only the six sectional and complementary off-diagonal terms, with the off-diagonal terms appearing as nonnegative squares:
+\[
+  \Ecal = K_{12} K_{34} + K_{13} K_{24} + K_{14} K_{23} + R_{12,34}^2 + R_{13,24}^2 + R_{14,23}^2 \ge \frac{7}{10} \cdot \frac{7}{4} = \frac{49}{40}. \qedhere
+\]
+\end{proof}
+
+We define the nonnegative continuous function
+\[
+  V(x) = \frac{1}{5} \min_{(\nu, e)} Q(x, \nu, e),
+\]
+where the minimum is taken over the compact Stiefel manifold of ordered orthonormal pairs in $T_x M$. On any fixed smooth immersion with $s \le 44/25$, $V$ is Lipschitz and uniformly bounded above by a universal constant independent of $M$, $f$, and $N$.
+
+\begin{proposition}[Endpoint theorem at $s = 7/4$]\label{prop:endpoint}
+If $f \colon M^4 \looparrowright \overline{B}_1^N(0)$ satisfies $s = 7/4$, then $V$ cannot vanish identically on $M$, and there exists $h \in C^\infty(M)$ with $\Rcal_h > 0$ everywhere. In particular, $\pi_1(M)$ is virtually free.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $V \equiv 0$ on $M$. By Lemma~\ref{lem:position-grad}, $|f| \equiv 1$ on $M$, so $\rho \equiv 1/2$ and hence $\nabla^2 \rho \equiv 0$ identically. Lemma~\ref{lem:Q0-euler} then applies at every point of $M$, showing that $\Ecal \ge 49/40$ everywhere and that $\ker(\Ric)$ is a smooth real line subbundle of $TM$ (its eigenvalue $0$ is uniformly separated from $7/10$). Passing to a connected component $\widehat{M}$ of a finite (at most four-sheeted) covering of $M$ on which both $TM$ and $\ker(\Ric)$ become orientable, we obtain a closed oriented four-manifold carrying a nowhere-vanishing vector field, so $\chi(\widehat{M}) = 0$ by the Poincar\'e--Hopf theorem. On the other hand, $\chi(\widehat{M}) = \frac{1}{4\pi^2} \int_{\widehat{M}} \Ecal \, d\mathrm{vol} > 0$, a contradiction.
+
+Thus there is a nonempty open ball $U \subset M$ with $\overline{U} \subset \{V > 0\}$. Choose a smooth Morse function $\phi$ on $M$; since $\phi$ has finitely many critical points, we may push them one by one along embedded paths avoiding the remaining critical points into $U$ via a diffeomorphism of $M$, and pull $\phi$ back so that all critical points of $\phi$ lie in $U$. Setting $A_\nu = a I + (1-a)\nu \otimes \nu$ and
+\begin{equation}\label{eq:Lnu-def}
+  L_\nu u = \tr(A_\nu \nabla^2 u) + \frac{8}{5} \ip{\nabla h_0}{\nabla u} = a \Delta u + (1-a)\nabla^2 u(\nu, \nu) + \frac{8}{5}\ip{\nabla h_0}{\nabla u},
+\end{equation}
+observe that $|\nabla \phi|$ is bounded away from zero on the compact set $M \setminus U$. For $b = e^{t\phi}$, we have $L_\nu b = b\bigl(t L_\nu \phi + t^2 A_\nu(\nabla \phi, \nabla \phi)\bigr)$, which is strictly positive on $M \setminus U$ for all unit $\nu$ once $t > 0$ is fixed sufficiently large. Since
+\[
+  \Rcal_{h_0 - \delta b} = \Rcal_{h_0} + \delta L_\nu b - \frac{4}{5}\delta^2 |\nabla b|^2 \ge V + \delta L_\nu b - \frac{4}{5}\delta^2 |\nabla b|^2,
+\]
+choosing $\delta > 0$ sufficiently small makes $\Rcal_{h_0 - \delta b} > 0$ on both $M \setminus U$ and $\overline{U}$. Proposition~\ref{prop:slicing} concludes the proof.
+\end{proof}
+
+\subsection{The discounted Bellman equation}
+
+The perturbation parameter $\delta$ in Proposition~\ref{prop:endpoint} depends on the individual immersion. To extract a uniform gap $\varepsilon_0$ independent of $M$, $f$, and $N$, we restrict to the working interval $s_* \le s \le 44/25$ (where $V \ge 0$ and $V$ is uniformly bounded above) and solve the fully nonlinear discounted Bellman equation
+\begin{equation}\label{eq:bellman}
+  u - \inf_{|\nu|=1} L_\nu u = V \qquad \text{on } M,
+\end{equation}
+where $L_\nu$ is defined by~\eqref{eq:Lnu-def}. Notice why~\eqref{eq:bellman} fits the nonlinear gradient term of $\Rcal_h$: if $u \in C^2(M)$ solves~\eqref{eq:bellman} with $0 \le u \le \|V\|_\infty$, set $C = 1 + \|V\|_\infty$, $k = 3/4$, and $h = h_0 + k \log(C - u)$. Since $C - u \ge 1$, the chain rule gives
+\[
+  \Rcal_h(\nu, e) = \Rcal_{h_0}(\nu, e) + \frac{k L_\nu u}{C - u} + \frac{k}{(C-u)^2}\left(A_\nu(\nabla u, \nabla u) - \frac{4k}{5}|\nabla u|^2\right).
+\]
+The choice $k = 3/4$ makes $4k/5 = a$, so the quadratic gradient term is nonnegative because $A_\nu \ge a I$. Using $L_\nu u \ge u - V$ and $k/(C-u) \le 3/4$ together with~\eqref{eq:six-term} (note $\Rcal_{h_0} \ge -\frac{28}{5}(s - s_*) + V$), we obtain the fundamental lower bound
+\begin{equation}\label{eq:Rh-bellman}
+  \Rcal_h(\nu, e) \ge -\frac{28}{5}(s - s_*) + \frac{1}{4} V + \frac{3u}{4C}.
+\end{equation}
+Hence a uniform positive lower bound on $\min_M u$ near $s = s_*$ immediately produces a uniform gap $\varepsilon_0$. We first verify that~\eqref{eq:bellman} is always solvable on each fixed closed manifold.
+
+\begin{lemma}\label{lem:bellman-solve}
+On each closed smooth Riemannian four-manifold $(M, g)$ with Lipschitz right-hand side $V \ge 0$, equation~\eqref{eq:bellman} admits a unique solution $u \in C^{2,\alpha}(M)$ for some $\alpha \in (0, 1/2]$, and $0 \le u \le \|V\|_\infty$.
+\end{lemma}
+
+\begin{proof}
+Viewing $\nabla^2 u$ as a symmetric endomorphism of $TM$ and writing $b = \frac{8}{5}\nabla h_0$, equation~\eqref{eq:bellman} reads
+\[
+  a \Delta u + (1-a) \lambda_{\min}(\nabla^2 u) + \ip{b}{\nabla u} - u = -V.
+\]
+Evaluating at a minimum and maximum of $u$ immediately gives $0 \le u \le \|V\|_\infty$; similarly, at a positive maximum of the difference of two solutions, monotonicity of $\lambda_{\min}$ contradicts the zero-order term $-u$, proving uniqueness.
+
+For existence, smooth out the minimum eigenvalue for $\eta > 0$ by
+\[
+  m_\eta(B) = -\eta \log\left(\frac{1}{4} \tr \exp(-B/\eta)\right).
+\]
+Then $m_\eta(0) = 0$ and $\lambda_{\min}(B) \le m_\eta(B) \le \lambda_{\min}(B) + \eta \log 4$. The factor $1/4$ ensures that $m_\eta(B) \le 0$ for $B \le 0$ and $m_\eta(B) \ge 0$ for $B \ge 0$, so the maximum principle $0 \le u \le \|V\|_\infty$ holds identically for the regularized family
+\[
+  a \Delta u + (1-a) m_\eta(\nabla^2 u) + \ip{b}{\nabla u} - u = -\theta V, \qquad \theta \in [0, 1].
+\]
+Moreover, in an eigenbasis of $B$, Jensen's inequality for the convex function $x \mapsto x\log(4x)$ yields the variational formula
+\[
+  m_\eta(B) = \inf_{S \ge 0,\, \tr S = 1} \bigl\{\tr(SB) + \eta \tr(S \log(4S))\bigr\},
+\]
+attained at $S = P := \exp(-B/\eta)/\tr\exp(-B/\eta)$. Hence $m_\eta$ is smooth and concave, with differential $dm_\eta(B)[H] = \tr(PH)$, and the principal operator $B \mapsto a\tr(B) + (1-a)m_\eta(B)$ has uniform ellipticity constants $[a, 1]$ independent of $\eta$.
+
+At $\theta = 0$, $u \equiv 0$ solves the equation. The linearization at any solution has zero-order coefficient $-1 < 0$, so the maximum principle and linear Schauder theory show that it is an isomorphism from $C^{2,\beta}(M)$ to $C^{0,\beta}(M)$; thus the solvable set in $[0,1]$ is open.
+
+For closedness, set $N_0 = 1 + \|u\|_{C^{1,1/2}(M)}$ and $v = u / N_0$. In a fixed coordinate ball equipped with a smooth local orthonormal frame $E(x)$, absorb the Christoffel terms $\Gamma \partial v$ into the symmetric matrix $M(B, x) = E(x)(B - \Gamma(x)\partial v(x)) E(x)^T$. Using the scaling identity $m_\eta(N_0 B)/N_0 = m_{\eta/N_0}(B)$, the rescaled equation takes the form $\Phi(D^2 v, x) = v - \theta V/N_0 - \ip{b}{\nabla v}$, where $\Phi(B, x)$ is concave and uniformly elliptic with constants depending only on $(M, g)$, and satisfies $|\Phi(B, x) - \Phi(B, y)| \le C_g (1 + |B|)|x - y|^{1/2}$ with $|\Phi(0,0)| \le C_g$ uniformly in $\eta, \theta, N_0$. Since $V$ is Lipschitz and $\|v\|_{C^{1,1/2}} < 1$, the right-hand side has uniformly bounded $C^{0,1/2}$ norm. By the Evans--Krylov estimate of Tosatti--Wang--Weinkove--Yang~\cite[Theorem~3.4]{TWWY15} on a finite coordinate cover, there exist $\alpha \in (0, 1/2]$ and $C_1$ independent of $\eta, \theta$ such that $\|u\|_{C^{2,\alpha}(M)} \le C_1 N_0$. Standard interpolation absorbs $\|u\|_{C^{1,1/2}}$ via $\|u\|_\infty \le \|V\|_\infty$, yielding a $C^{2,\alpha}$ bound independent of $\eta$ and $\theta$. Compact embedding into $C^{2,\beta}(M)$ ($0 < \beta < \alpha$) gives closedness for each $\eta > 0$, and sending $\eta \downarrow 0$ extracts a $C^2$ limit solving~\eqref{eq:bellman}, which belongs to $C^{2,\alpha}(M)$.
+\end{proof}
+
+\section{The uniform gap beyond \texorpdfstring{$7/4$}{7/4}}\label{sec:gap}
+
+We now complete the proof of Theorem~\ref{thm:gap}. Over the class of all smooth immersions $f \colon M^4 \looparrowright \overline{B}_1^N(0)$ of closed connected four-manifolds with infinite fundamental group and $s_* \le s \le 44/25$, let $u$ be the unique solution of~\eqref{eq:bellman}, set $C = 1 + \|V\|_\infty$, and define
+\begin{equation}\label{eq:theta-def}
+  \Theta = \inf \left( \left\{ \frac{1}{100} \right\} \cup \left\{ s - s_* + \frac{15}{112 C} \min_M u \right\} \right).
+\end{equation}
+Notice that $\frac{28}{5} \cdot \frac{15}{112} = \frac{3}{4}$. Once we show $\Theta > 0$, setting $\varepsilon_0 = \Theta/3$ finishes the proof of Theorem~\ref{thm:gap}: if $\pi_1(M)$ is infinite and $0 \le t := s - s_* \le \varepsilon_0$, then~\eqref{eq:theta-def} yields $\frac{15}{112 C} \min_M u \ge \Theta - t$, and~\eqref{eq:Rh-bellman} gives
+\[
+  \min_{x,\nu,e} \Rcal_h(\nu, e) \ge -\frac{28}{5} t + \frac{28}{5}(\Theta - t) \ge \frac{28}{15} \Theta > 0.
+\]
+Approximating $h \in C^{2,\alpha}(M)$ in $C^2$ by a smooth function preserves strict positivity of $\Rcal_h$, and Proposition~\ref{prop:slicing} implies that $\pi_1(M)$ is virtually free, contradicting the assumption that $\pi_1(M)$ is infinite. (The strict case $s < s_*$ was already settled by Propositions~\ref{prop:six-term} and~\ref{prop:slicing}.)
+
+Assume for contradiction that $\Theta = 0$. Since $C$ is uniformly bounded above on $s \le 44/25$, there exists a sequence of immersions $f_j \colon M_j^4 \looparrowright \overline{B}_1^{N_j}(0)$ with infinite fundamental groups, $s_j \downarrow s_*$, and $\min_{M_j} u_j \to 0$. Lift all geometric data to the noncompact complete universal Riemannian covers $(X_j, g_j)$, and choose a lift $p_j \in X_j$ of a minimum point of $u_j$.
+
+\subsection{Uniform local geometry and propagation of smallness}
+
+We first show that the sequence $(X_j, g_j)$ has uniformly bounded local geometry independent of $N_j$, and use Krylov's weak Harnack estimate to propagate $u_j(p_j) \to 0$ into $L^1$ decay of $V_j$ on arbitrarily large balls.
+
+\begin{lemma}\label{lem:local-geom-chain}
+There exist uniform constants $i_0 > 0$ and $r_0 > 0$ (independent of $j$ and $N_j$) such that $-2s_j \le K_{g_j} \le s_j$ and $\inj(X_j, g_j) \ge i_0$ everywhere. Moreover, for every fixed radius $R > 0$,
+\begin{equation}\label{eq:Vj-L1}
+  \lim_{j \to \infty} \int_{B_R(p_j)} V_j \, dV_{g_j} = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For orthogonal unit vectors $v, w$, polarizing $|A((v \pm w)/\sqrt{2}, (v \pm w)/\sqrt{2})| \le \sqrt{s_j}$ gives $|A(v, w)| \le \sqrt{s_j}$. By the Gauss equation, $-2s_j \le K_{g_j}(v,w) \le s_j$. Any closed geodesic $\gamma$ in $(M_j, g_j)$ maps to a unit-speed closed curve in $\R^{N_j}$ whose Euclidean curvature is $|A(\gamma',\gamma')| \le \sqrt{s_j}$, so Fenchel's theorem gives $\operatorname{length}(\gamma) \ge 2\pi/\sqrt{s_j}$. By Klingenberg's injectivity radius lemma, $\inj(M_j, g_j) \ge \pi/\sqrt{s_j} \ge \frac{5\pi}{2\sqrt{11}}$, and the same lower bound lifts to the universal cover $X_j$.
+
+By the harmonic-radius estimates under bounded sectional curvature and lower injectivity radius bound~\cite{And90,Pet16}, every point $p \in X_j$ admits a harmonic coordinate ball of uniform size on which $g_j$ is uniformly equivalent to the Euclidean metric and has uniformly bounded $C^{1,\alpha}$ norm (all constants independent of $j$ and $N_j$). Furthermore, $|b_j| = \frac{8}{5}|\nabla h_0| \le \frac{56}{5}$.
+
+To linearize~\eqref{eq:bellman}, pick at each point a measurable unit eigenvector $\nu_j(x)$ corresponding to $\lambda_{\min}(\nabla^2 u_j(x))$ (for instance, by applying the orthogonal projection $\lim_{k \to \infty} e^{-k(\nabla^2 u_j - \lambda_{\min} I)}$ to a local frame, choosing the first nonzero image, and normalizing). Define the linear elliptic operator $\Lcal_j = L_{\nu_j(x)} - 2$. By~\eqref{eq:bellman},
+\[
+  -\Lcal_j u_j = 2 u_j - L_{\nu_j(x)} u_j = u_j + V_j \ge 0.
+\]
+Rescaling the uniform harmonic coordinate ball centered at any $p \in X_j$ to the unit ball in $\R^4$, the operator $\Lcal_j$ is uniformly elliptic with measurable coefficients, uniformly bounded drift, and constant zero-order term $-2 \le 0$, while $u_j \in C^2$ is nonnegative. Applying Krylov's estimate~\cite[Theorem~1.4 and Corollary~1.5]{Kry12} yields uniform constants $\sigma \in (0, 1)$, $r_0 > 0$, and $C_0 < \infty$ such that for every $p \in X_j$,
+\begin{equation}\label{eq:krylov}
+  \int_{B_{r_0}(p)} (u_j + V_j)^\sigma \, dV_{g_j} \le C_0 \, u_j(p)^\sigma.
+\end{equation}
+
+We now chain~\eqref{eq:krylov} along geodesics. Given any $x \in B_R(p_j)$, place points $p_j = x_0, x_1, \dots, x_m = x$ along a minimizing geodesic with $d(x_k, x_{k+1}) \le r_0/4$ and $m \le \lceil 4R/r_0 \rceil$. Inductively, if $y_k \in B_{r_0/8}(x_k)$ has small value $u_j(y_k)$, then $B_{r_0/8}(x_{k+1}) \subset B_{r_0/2}(y_k) \subset B_{r_0}(y_k)$, so~\eqref{eq:krylov} and the uniform lower bound on $\operatorname{Vol}(B_{r_0/8}(x_{k+1}))$ yield a point $y_{k+1} \in B_{r_0/8}(x_{k+1})$ with $u_j(y_{k+1})^\sigma \le C_1 u_j(y_k)^\sigma$. After at most $m$ steps, $\int_{B_{r_0}(y_m)} V_j^\sigma \, dV_{g_j} \le C_2(R) u_j(p_j)^\sigma \to 0$. Since $B_R(p_j)$ can be covered by a uniformly bounded number of balls $B_{r_0/2}(x)$ (by Bishop--Gromov volume comparison) and $V_j$ is uniformly bounded above, $V_j \le C^{1-\sigma} V_j^\sigma$ gives~\eqref{eq:Vj-L1}.
+\end{proof}
+
+\subsection{Ray shift, Bochner Hessian convergence, and \texorpdfstring{$C^1$}{C1} splitting}
+
+Passing to a subsequence, choose radii $R_j \to \infty$ such that $\int_{B_{2R_j}(p_j)} V_j \, dV_{g_j} \to 0$. Because each $X_j$ is complete and noncompact, there is a unit-speed minimizing ray $\gamma_j \colon [0, \infty) \to X_j$ starting at $p_j$. We set $q_j = \gamma_j(R_j)$. Then $B_{R_j}(q_j) \subset B_{2R_j}(p_j)$, so the shifted sequence $(X_j, g_j, q_j)$ still satisfies $\int_{B_R(q_j)} V_j \, dV_{g_j} \to 0$ for every fixed $R > 0$, while each $q_j$ is the midpoint of a minimizing geodesic segment of length $2 R_j \to \infty$ (Figure~\ref{fig:ray}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{ray.pdf}
+  \caption{Shifting the basepoint from $p_j$ to $q_j = \gamma_j(R_j)$ along a minimizing ray keeps $B_{R_j}(q_j) \subset B_{2R_j}(p_j)$ while producing a line in the pointed limit.}
+  \label{fig:ray}
+\end{figure}
+
+By the uniform sectional curvature and injectivity radius bounds of Lemma~\ref{lem:local-geom-chain} and the pointed $C^{1,\alpha}$ convergence theorem~\cite{And90,Pet16}, passing to a subsequence yields a complete connected smooth four-manifold $X_\infty$ equipped with a $C^{1,\alpha}$ Riemannian metric $g_\infty$ and basepoint $q_\infty$ such that, after pulling back by diffeomorphisms defined on exhaustions of $X_\infty$, the metrics $g_j$ converge to $g_\infty$ in $C^1_{\mathrm{loc}}$. (We suppress the diffeomorphisms below.) Passing to a further subsequence, the minimizing segments of length $2 R_j$ through $q_j$ converge locally uniformly (and in $C^2$ via the geodesic equation, since the Christoffel symbols converge uniformly) to a minimizing line in $(X_\infty, g_\infty)$ through $q_\infty$.
+
+To invoke Lemma~\ref{lem:Q0-euler} in the limit, we must recover the vanishing of $\nabla^2 \rho_j$, which is not directly included in $Q$.
+
+\begin{lemma}\label{lem:bochner-hess}
+Along the shifted sequence, $\nabla^2 \rho_j \to 0$ strongly in $L^2_{\mathrm{loc}}(X_\infty)$.
+\end{lemma}
+
+\begin{proof}
+All norms below are taken over compact subsets of $X_\infty$. From $5 V_j = \min Q_j$ and Lemma~\ref{lem:position-grad}, we already have $1 - |f_j|^2 \to 0$ in $L^1_{\mathrm{loc}}$ and $|\nabla \rho_j| = |f_j^\top| \to 0$ in $L^2_{\mathrm{loc}}$. At each point, let $(\nu, e)$ achieve the minimum $5 V_j = Q_j(\nu, e)$, and set $\xi = A_j(\nu, \nu)$. From~\eqref{eq:rho-derivs},
+\[
+  3 \Delta \rho_j + 2 \nabla^2 \rho_j(\nu, \nu) = 14\bigl(1 - |f_j^\perp|^2\bigr) + 2\ip{f_j^\perp}{3Z_j + \xi + 7 f_j^\perp}.
+\]
+Because $|\nabla^2 \rho_j(\nu,\nu)| \le |\nabla^2 \rho_j|$ (Hilbert--Schmidt norm) and $|3Z_j + \xi + 7 f_j^\perp| \le \sqrt{5 V_j}$, this yields the pointwise bound
+\[
+  3 |\Delta \rho_j| \le 2 |\nabla^2 \rho_j| + E_j, \qquad E_j := 14\bigl(1 - |f_j^\perp|^2\bigr) + 2\sqrt{5 V_j}.
+\]
+Since $0 \le 1 - |f_j^\perp|^2 \le 1$ converges to $0$ in $L^1_{\mathrm{loc}}$ and $V_j \to 0$ in $L^1_{\mathrm{loc}}$, we have $\|E_j\|_{L^2_{\mathrm{loc}}} \to 0$.
+
+Now fix a smooth compactly supported cutoff function $\chi$ on $X_\infty$. Testing the Bochner identity $\diver\bigl((\Delta \rho_j)\nabla \rho_j - \nabla_{\nabla \rho_j} \nabla \rho_j\bigr) = (\Delta \rho_j)^2 - |\nabla^2 \rho_j|^2 - \Ric_j(\nabla \rho_j, \nabla \rho_j)$ against $\chi^2$ and integrating by parts gives
+\begin{align*}
+  \int \chi^2 \bigl((\Delta \rho_j)^2 - |\nabla^2 \rho_j|^2\bigr) \, dV_{g_j}
+  &= \int \chi^2 \Ric_j(\nabla \rho_j, \nabla \rho_j) \, dV_{g_j} \\
+  &\quad - 2 \int \chi \Bigl(\Delta \rho_j \ip{\nabla \chi}{\nabla \rho_j} - \nabla^2 \rho_j(\nabla \rho_j, \nabla \chi)\Bigr) \, dV_{g_j}.
+\end{align*}
+Both $|\Ric_j|$ and $|\nabla^2 \rho_j| = |g_j + \ip{f_j}{A_j}|$ are uniformly bounded in $L^\infty$, while $|\nabla \rho_j| \to 0$ in $L^2_{\mathrm{loc}}$ and $g_j \to g_\infty$ in $C^1_{\mathrm{loc}}$. Hence the right-hand side vanishes as $j \to \infty$, giving $\|\chi \Delta \rho_j\|_2^2 = \|\chi \nabla^2 \rho_j\|_2^2 + o(1)$. Combining this with $3\|\chi \Delta \rho_j\|_2 \le 2\|\chi \nabla^2 \rho_j\|_2 + o(1)$ yields $5\|\chi \nabla^2 \rho_j\|_2^2 \to 0$.
+\end{proof}
+
+\subsection{Gram-matrix compactness and Bianchi contradiction}
+
+A subtlety in passing to the limit is that the ambient dimensions $N_j$ may tend to infinity, while $g_j$ converges only in $C^1_{\mathrm{loc}}$, so products of weakly convergent curvature components cannot be passed to the limit naively. We resolve the first issue by working with $11 \times 11$ Gram matrices and the second by integrating by parts via Cartan's second Bianchi identity.
+
+\begin{lemma}\label{lem:gram-compact}
+For every $\epsilon > 0$, there exists $\delta > 0$ independent of $N$ such that at any point $x$ of a closed immersion $f \colon M^4 \looparrowright \overline{B}_1^N(0)$ with $s_* \le s \le 44/25$, if $(s - s_*) + V(x) + |\nabla^2 \rho(x)| < \delta$, then
+\[
+  \lambda_{\min}(\Ric_g(x)) \ge -\epsilon \qquad \text{and} \qquad \Ecal_g(x) \ge \frac{49}{40} - \epsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose the claim fails for some $\epsilon > 0$, and let $x_m$ be a sequence of points on closed immersions with $s_m \downarrow s_*$, $V_m \to 0$, and $|\nabla^2 \rho_m| \to 0$ violating one of the two inequalities. At each point choose an orthonormal frame $(e_1,e_2,e_3,e_4)$ attaining $Q_m(e_1, e_2) = 5 V_m$. Every algebraic quantity in $Q_m$, $\nabla^2 \rho_m$, $\Ric_m$, and $\Ecal_m$ depends solely on the four components of $f_m^\top$ and the $11 \times 11$ positive semidefinite Gram matrix of the eleven vectors $f_m^\perp$ and $A_m(e_i, e_j)$ ($1 \le i \le j \le 4$). Since $|f_m^\perp| \le 1$ and $|A_m(e_i, e_j)| \le \sqrt{s_m} \le \sqrt{44/25}$, these data lie in a fixed compact subset independent of the ambient dimension $N_m$. Passing to a convergent subsequence yields a limiting positive semidefinite $11 \times 11$ Gram matrix (realizable by vectors in $\R^{11}$) satisfying $s = s_*$, $Q = 0$, $\nabla^2 \rho = 0$, and the global position bound~\eqref{eq:pos-grad} (which holds at every point of the sequence by Lemma~\ref{lem:position-grad}). Hence $|f| = 1$ and $f^\top = 0$, so Lemma~\ref{lem:Q0-euler} applies to the limiting data and gives $\lambda_{\min}(\Ric) = 0$ and $\Ecal \ge 49/40$, contradicting the choice of the sequence.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:gap}]
+Because $|\Ric_j|$ and $|\Ecal_j|$ are uniformly bounded while $V_j \to 0$ in $L^1_{\mathrm{loc}}$ (Lemma~\ref{lem:local-geom-chain}) and $|\nabla^2 \rho_j| \to 0$ in $L^2_{\mathrm{loc}}$ (Lemma~\ref{lem:bochner-hess}), Lemma~\ref{lem:gram-compact} implies that on every compact subset of $X_\infty$,
+\begin{equation}\label{eq:Ric-E-L1}
+  \bigl[-\lambda_{\min}(\Ric_j)\bigr]_+ + \left[\frac{49}{40} - \Ecal_j\right]_+ \longrightarrow 0 \qquad \text{in } L^1_{\mathrm{loc}}.
+\end{equation}
+In any local chart, the Christoffel symbols satisfy $\Gamma_j \to \Gamma_\infty$ uniformly, so $\Ric_j = \partial \Gamma_j + \Gamma_j * \Gamma_j$ converges in the sense of distributions to $\Ric_\infty$. Since $dV_{g_j} \to dV_{g_\infty}$ in $C^1_{\mathrm{loc}}$, \eqref{eq:Ric-E-L1} implies that $\Ric_\infty(Y, Y) \ge 0$ in $\mathcal{D}'(X_\infty)$ for every compactly supported smooth vector field $Y$, while for every nonnegative $\varphi \in C_c^\infty(X_\infty)$ with $\varphi \not\equiv 0$,
+\begin{equation}\label{eq:euler-liminf}
+  \liminf_{j \to \infty} \int_{X_\infty} \varphi \, \Ecal_j \, dV_{g_j} \ge \frac{49}{40} \int_{X_\infty} \varphi \, dV_{g_\infty} > 0.
+\end{equation}
+
+The complete connected $C^1$ Riemannian manifold $(X_\infty, g_\infty)$ has nonnegative distributional Ricci curvature and contains a line. By the $C^1$ Cheeger--Gromoll splitting theorem of Kunzinger--Ohanyan--Vardabasso~\cite[Theorem~3.5]{KOV24}, $(X_\infty, g_\infty)$ is $C^2$-isometric to a Riemannian product $Y^3 \times \R$. Pushing forward the coordinate field $\partial_t$ produces a $C^1$ unit parallel vector field $E_1$ on $(X_\infty, g_\infty)$.
+
+We fix a small relatively compact coordinate ball $B \Subset X_\infty$ on which $E_1$ extends to a $C^1$ $g_\infty$-orthonormal oriented frame $(E_1, E_2, E_3, E_4)$, and we choose a sequence of smooth frames $(\widetilde{E}_1^{(j)}, \dots, \widetilde{E}_4^{(j)})$ converging to $(E_1, \dots, E_4)$ in $C^1(\overline{B})$ and apply Gram--Schmidt orthonormalization with respect to $g_j$. On a slightly smaller ball $B' \Subset B$, this produces smooth oriented $g_j$-orthonormal frames $(e_1^{(j)}, \dots, e_4^{(j)})$ converging in $C^1(\overline{B'})$ to $(E_1, \dots, E_4)$. Letting $\omega^{(j)}$ and $\Omega^{(j)}$ denote the corresponding connection $1$-forms and curvature $2$-forms (with $\omega_{ab}(X) = \ip{\nabla_X e_b}{e_a}$), the $C^1$-convergence of both the metrics and the frames implies that
+\[
+  \omega^{(j)} \to \omega^{(\infty)} \text{ uniformly on } B', \qquad \omega_{1i}^{(j)} \to 0 \text{ uniformly on } B', \qquad \|\Omega^{(j)}\|_{L^\infty(B')} \le C_1,
+\]
+where $\omega_{1i}^{(\infty)} = 0$ because $E_1$ is $g_\infty$-parallel and the curvature bound comes from Lemma~\ref{lem:local-geom-chain}.
+
+For each fixed smooth metric $g_j$, Cartan's structural equation and the second Bianchi identity hold pointwise on $B'$:
+\[
+  \Omega^{(j)} = d\omega^{(j)} + \omega^{(j)} \wedge \omega^{(j)}, \qquad d\Omega^{(j)} = \Omega^{(j)} \wedge \omega^{(j)} - \omega^{(j)} \wedge \Omega^{(j)}.
+\]
+In particular, the second identity bounds $d\Omega^{(j)}_{kl}$ uniformly in $L^\infty(B')$ using only $\|\Omega^{(j)}\|_\infty$ and $\|\omega^{(j)}\|_\infty$, without any derivative bound on the curvature tensor. Moreover, $\Omega_{1i}^{(j)} = d\omega_{1i}^{(j)} + \sum_m \omega_{1m}^{(j)} \wedge \omega_{mi}^{(j)} = d\omega_{1i}^{(j)} + o(1)$ uniformly on $B'$. We choose a nonzero nonnegative cutoff $\varphi \in C_c^\infty(B')$. By Stokes's theorem applied to the compactly supported $3$-form $\varphi \, \omega_{1i}^{(j)} \wedge \Omega_{kl}^{(j)}$ on $B'$,
+\[
+  \int_{B'} \varphi \, \Omega_{1i}^{(j)} \wedge \Omega_{kl}^{(j)}
+  = -\int_{B'} d\varphi \wedge \omega_{1i}^{(j)} \wedge \Omega_{kl}^{(j)}
+  + \int_{B'} \varphi \, \omega_{1i}^{(j)} \wedge d\Omega_{kl}^{(j)} + o(1) \longrightarrow 0
+\]
+as $j \to \infty$. Since every one of the three terms in the Euler $4$-form $\Ecal_j \, dV_{g_j} = \Omega_{12}^{(j)} \wedge \Omega_{34}^{(j)} - \Omega_{13}^{(j)} \wedge \Omega_{24}^{(j)} + \Omega_{14}^{(j)} \wedge \Omega_{23}^{(j)}$ contains a factor with index $1$, we conclude that $\int_{B'} \varphi \, \Ecal_j \, dV_{g_j} \to 0$, contradicting~\eqref{eq:euler-liminf}. Therefore $\Theta > 0$, completing the proof of Theorem~\ref{thm:gap}.
+\end{proof}
+
+\section{The splitting regime below \texorpdfstring{$9/5$}{9/5}}\label{sec:splitting}
+
+In Section~\ref{sec:gap}, isometric splitting emerged only in a hypothetical contradiction limit. When the universal cover of the original induced metric already splits off a line, averaging the squared position function along the line factor eliminates the derivative along the line and upgrades the curvature threshold all the way to the product value $9/5$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:splitting}]
+We normalize to the unit ball ($R = 1, o = 0$) and assume $s = \kappa(f)^2 < 9/5$, lifting $f$ to the universal Riemannian cover $(\widetilde{M}, \widetilde{g}) = (Y^3, g_Y) \times (\R, dt^2)$ and still denoting the lifted map by $f$ and its squared norm by $\rho = |f|^2/2$. Notice first that if $(M, g)$ has nonnegative Ricci curvature and infinite fundamental group, then $(\widetilde{M}, \widetilde{g})$ is noncompact and contains a line, so the classical Cheeger--Gromoll splitting theorem provides the assumed isometric splitting (while if $\pi_1(M)$ is finite, it is already virtually cyclic).
+
+For any $(y, t) \in Y \times \R$ and any tangent $2$-plane $E \subset T_y Y$, we consider the $3$-plane $P = E \oplus \R \partial_t$. Because the metric is a Riemannian product, the mixed sectional curvatures involving $\partial_t$ vanish, so the sum of the three sectional curvatures in $P$ is simply $K_Y(E)$. Write $\tau_P = \tr_P A$ and $|A|_P^2 = \sum_{i,j=1}^3 |A(e_i, e_j)|^2$ for an orthonormal basis of $P$. For a standard Gaussian $G$ in $\R^3$, $\E[|G|^4] = 3 \cdot 5 = 15$, so the fourth-order spherical moment identity on the unit sphere $S(P) \cong S^2$ reads
+\[
+  |\tau_P|^2 + 2 |A|_P^2 = 15 \, \E_{v \in S(P)}\bigl[|A(v,v)|^2\bigr] \le 15 s.
+\]
+Substituting this into the Gauss equation $K_Y(E) = \frac{1}{2}(|\tau_P|^2 - |A|_P^2)$ and completing the square against $f^\perp$ yields
+\begin{align*}
+  K_Y(E)
+  &\ge \frac{3}{4}|\tau_P|^2 - \frac{15}{4} s \\
+  &= \frac{3}{4}|\tau_P + 3 f^\perp|^2 - \frac{9}{2}\ip{f^\perp}{\tau_P} - \frac{27}{4}|f^\perp|^2 - \frac{15}{4} s \\
+  &\ge \frac{27 - 15s}{4} + \frac{27}{4}\bigl(1 - |f^\perp|^2\bigr) - \frac{9}{2}\bigl(\tr_E \nabla_Y^2 \rho + \partial_t^2 \rho\bigr),
+\end{align*}
+where we used $\tr_E \nabla_Y^2 \rho + \partial_t^2 \rho = 3 + \ip{f^\perp}{\tau_P}$. Because $\sqrt{s} < \sqrt{9/5} < 3/2$, integrating $\rho'' \ge 1 - \sqrt{s} > -1/2$ along the gradient geodesic as in Lemma~\ref{lem:position-grad} gives $|\nabla \rho|^2 \le \frac{1}{2}(1 - |f|^2)$, or equivalently $1 - |f^\perp|^2 \ge 3 |\nabla \rho|^2 \ge 3 |\nabla_Y \rho|^2$. Hence $\frac{27}{4}(1 - |f^\perp|^2) \ge \frac{81}{4}|\nabla_Y \rho|^2$.
+
+For $T > 0$, average along the line factor by setting
+\[
+  \rho_T(y) = \frac{1}{2T} \int_{-T}^T \rho(y, t) \, dt, \qquad u_T(y) = \frac{9}{2} \rho_T(y).
+\]
+By Jensen's inequality, $|\nabla_Y u_T(y)|^2 \le \frac{1}{2T} \int_{-T}^T \frac{81}{4}|\nabla_Y \rho(y, t)|^2 \, dt$. Meanwhile $|\partial_t \rho| = |\ip{f}{df(\partial_t)}| \le 1$, so the averaged $\partial_t^2 \rho$ contributes a boundary term of magnitude at most $1/T$:
+\[
+  K_Y(E) + \tr_E \nabla_Y^2 u_T - |\nabla_Y u_T|^2 \ge \frac{27 - 15s}{4} - \frac{9}{2T}.
+\]
+Under the conformal change $\widehat{g}_Y = e^{-2 u_T} g_Y$, the sectional curvature satisfies
+\[
+  e^{-2 u_T} K_{\widehat{g}_Y}(E) = K_Y(E) + \tr_E \nabla_Y^2 u_T + |\nabla_E u_T|^2 - |\nabla_Y u_T|^2 \ge \frac{27 - 15s}{4} - \frac{9}{2T}.
+\]
+Choosing $T$ sufficiently large makes the right-hand side strictly positive (since $s < 9/5$). Because $0 \le u_T \le 9/4$ is uniformly bounded, $\widehat{g}_Y$ is complete with a strictly positive lower bound on sectional curvature, so $Y$ is compact by the Bonnet--Myers theorem.
+
+Finally, because $Y$ is compact, every line in $Y \times \R$ has constant $Y$-projection. Every deck transformation therefore preserves the splitting and acts as a pair $(\varphi_Y, \varphi_\R) \in \mathrm{Isom}(Y) \times \mathrm{Isom}(\R)$. Compactness of $Y$ implies that the projection $\pi_1(M) \to \mathrm{Isom}(\R)$ has finite kernel and discrete cocompact image. Lifting a generator of the index-at-most-two translation subgroup of the image yields an infinite cyclic subgroup of finite index in $\pi_1(M)$.
+\end{proof}
+
+\section{Conformal positive bi-Ricci curvature in low first normal dimension}\label{sec:codim3}
+
+We now turn to Theorem~\ref{thm:codim3}. Rather than changing the bi-Ricci weights as in Section~\ref{sec:moments}, we keep the standard bi-Ricci curvature $\BiRic_g(E) = \Ric_g(e_1, e_1) + \Ric_g(e_2, e_2) - K_g(e_1, e_2)$ and exploit the hypothesis $\dim \Ncal_x^1 \le 3$ to obtain a sharper pointwise algebraic lower bound for the Gauss equation.
+
+\subsection{Reduction to a pointwise algebraic lemma}
+
+Let $V = E \oplus F$ be an orthogonal decomposition of a four-dimensional Euclidean vector space with $\dim E = \dim F = 2$, and let $C \colon V \times V \to W$ be a symmetric bilinear form taking values in a Euclidean space $W$ such that $|C(v,v)| \le |v|^2$ for all $v \in V$. Fix an adapted orthonormal basis $\{e_1, e_2, e_3, e_4\}$ with $E = \spn\{e_1, e_2\}$ and $F = \spn\{e_3, e_4\}$, write $C_{ij} = C(e_i, e_j)$, and define the basis-independent quantities
+\[
+  X = \frac{1}{2}\tr_E C, \qquad Y = \frac{1}{2}\tr_F C, \qquad z = |3X + 2Y|,
+\]
+together with the Gauss bi-Ricci expression
+\[
+  \Bcal = \sum_{\substack{1 \le i < j \le 4 \\ i \le 2}} \bigl(\ip{C_{ii}}{C_{jj}} - |C_{ij}|^2\bigr).
+\]
+
+\begin{lemma}[Pointwise bi-Ricci algebra]\label{lem:codim3-alg}
+Under the assumptions above, the lower bound
+\begin{equation}\label{eq:alg-bound-1}
+  \Bcal \ge \frac{1}{2} z^2 - \frac{15}{2}
+\end{equation}
+holds for arbitrary target dimension $\dim W$. If in addition $\dim \spn\{C(v,w) : v, w \in V\} \le 3$, then
+\begin{equation}\label{eq:alg-bound-2}
+  \Bcal > \frac{7}{2} z - \frac{529}{40}.
+\end{equation}
+\end{lemma}
+
+Before proving Lemma~\ref{lem:codim3-alg}, we show how it immediately yields Theorem~\ref{thm:codim3}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:codim3} from Lemma~\ref{lem:codim3-alg}]
+We normalize to the unit ball ($R = 1, o = 0$) and fix any constant $k \in (1, 4/3]$ with $\kappa(f) \le k$. Writing $\rho = |f|^2/2$, $a = |f^\perp|$, and $t = |\nabla \rho| = |f^\top|$, we have $a^2 + t^2 = |f|^2 \le 1$. By the same geodesic integration as in Lemma~\ref{lem:position-grad}, $t^2 \le (k - 1)(1 - |f|^2)$, which rearranges via $1 - |f|^2 = 1 - a^2 - t^2$ to
+\begin{equation}\label{eq:t2-a2}
+  t^2 \le \frac{k - 1}{k}(1 - a^2) \le \frac{1}{4}(1 - a^2),
+\end{equation}
+where we used $k \le 4/3$.
+
+We set $u = p \rho$ with $p = 7k/4$, and consider the conformal metric $\widehat{g} = e^{-2u} g$. Under this conformal change, the sectional curvature transforms as $e^{-2u} \widehat{K}_{ij} = K_{ij} + u_{ii} + u_{jj} + u_i^2 + u_j^2 - |\nabla u|^2$. Among the five pairs $(12), (13), (14), (23), (24)$ forming $\BiRic(E)$, each index in $E$ appears three times and each index in $F$ appears twice, so
+\[
+  e^{-2u} \BiRic_{\widehat{g}}(E) = \BiRic_g(E) + 2\Delta u + \tr_E \nabla^2 u - 2|\nabla_E u|^2 - 3|\nabla_F u|^2.
+\]
+We now apply Lemma~\ref{lem:codim3-alg} to the normalized form $C = A/k$. By the Gauss equation, $\BiRic_g(E) = k^2 \Bcal$, while~\eqref{eq:rho-derivs} gives $2\Delta \rho + \tr_E \nabla^2 \rho = 10 + 2k\ip{f^\perp}{3X + 2Y} \ge 10 - 2k a z$. Bounding the gradient terms below by $-3 p^2 t^2$ and substituting~\eqref{eq:t2-a2} with $p = 7k/4$, we obtain
+\begin{equation}\label{eq:G-bound}
+  \Gcal := \frac{e^{-2u}}{k^2} \BiRic_{\widehat{g}}(E) \ge \Bcal + \frac{35}{2k} - \frac{7}{2} a z - \frac{147}{64}(1 - a^2).
+\end{equation}
+
+We split into two ranges of $z$. If $z \le 2$, inserting~\eqref{eq:alg-bound-1} into~\eqref{eq:G-bound} and completing the square in $a$ yields
+\[
+  \Gcal - \left(\frac{35}{2k} - \frac{529}{40}\right)
+  \ge \frac{147}{64}\left(a - \frac{16 z}{21}\right)^2 + \frac{229}{40} - \frac{147}{64} - \frac{5}{6} z^2
+  \ge \frac{91}{960} > 0.
+\]
+If instead $z > 2$, then the derivative of the right-hand side of~\eqref{eq:G-bound} with respect to $a \in [0, 1]$ is $\frac{147}{32} a - \frac{7}{2} z < \frac{147}{32} - 7 < 0$, so the minimum is attained at $a = 1$. Substituting~\eqref{eq:alg-bound-2} then gives $\Gcal > \frac{35}{2k} - \frac{529}{40}$.
+
+Taking $k = \sqrt{7}/2$ gives $2u = \frac{7\sqrt{7}}{8}|f|^2$ and $e^{-2u} \BiRic_{\widehat{g}}(E) > \frac{7}{4}(5\sqrt{7} - 529/40) > 0$, since $(200\sqrt{7})^2 - 529^2 = 159 > 0$. Setting $k_* = 700/529 < 4/3$ makes $\frac{35}{2k_*} = \frac{529}{40}$, so the strict inequality $\Gcal > 0$ still yields positive bi-Ricci curvature for $\kappa(f) \le k_*$, with $k_*^2 - 7/4 = 1113/1\,119\,364 > 0$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:codim3-alg}}
+
+We restrict the target space to $W_0 = \spn\{C(v, w) : v, w \in V\}$, so that $\dim W_0 \le 3$ for the proof of~\eqref{eq:alg-bound-2}, and define the basis-independent invariants
+\[
+  x = 1 - |X|^2, \qquad y = 1 - |Y|^2, \qquad d = \ip{X}{Y}, \qquad M_0 = \sum_{i \le 2 < j} |C_{ij}|^2,
+\]
+\[
+  P = \left|\frac{C_{11} - C_{22}}{2}\right|^2 + |C_{12}|^2, \qquad Q = \left|\frac{C_{33} - C_{44}}{2}\right|^2 + |C_{34}|^2.
+\]
+Clearly $|X|, |Y| \le 1$, so $x, y \in [0, 1]$. Direct expansion yields $\Bcal = 1 - x - P + 4d - M_0$ and $z^2 = 13 - 9x - 4y + 12d$. Introduce the remainder
+\begin{equation}\label{eq:R-def}
+  \Rcal := \Bcal - \frac{1}{2} z^2 + \frac{15}{2} = 2 + \frac{7}{2} x + 2y - 2d - P - M_0.
+\end{equation}
+
+Let $v \in S(E)$ and $w \in S(F)$ be independent uniform unit vectors. For $v = e_1 \cos\theta + e_2 \sin\theta$, we have $C(v,v) = X + \frac{1}{2}(C_{11}-C_{22})\cos 2\theta + C_{12}\sin 2\theta$, whence $\E[C(v,v)] = X$ and $\E[|C(v,v)|^2] = |X|^2 + P/2 \le 1$. Thus $P \le 2x$, and symmetrically $Q \le 2y$. Testing the hypothesis $|C(\zeta,\zeta)| \le |\zeta|^2$ at $\zeta = (v \pm w)/\sqrt{2}$ and averaging the two squared inequalities yields
+\begin{equation}\label{eq:pair-test}
+  |C(v, w)|^2 + \frac{1}{4}|C(v,v) + C(w,w)|^2 \le 1.
+\end{equation}
+Taking expectations over independent $(v, w)$ gives $\E[|C(v,w)|^2] = M_0/4$ and $\E[|C(v,v)+C(w,w)|^2] = |X+Y|^2 + \frac{1}{2}(P+Q)$, so
+\begin{equation}\label{eq:R-quad}
+  M_0 \le 4 - |X + Y|^2 - \frac{1}{2}(P + Q), \qquad \Rcal \ge \frac{5}{2} x + y - \frac{1}{2} P + \frac{1}{2} Q \ge \frac{3}{2} x + y.
+\end{equation}
+This establishes~\eqref{eq:alg-bound-1} without any restriction on $\dim W_0$.
+
+Now assume $\dim W_0 \le 3$ and suppose for contradiction that~\eqref{eq:alg-bound-2} fails. Set $b = |z - 7/2|$ and $D = \frac{2}{5} - \frac{1}{2} b^2$. Because $\Rcal + \frac{1}{2} b^2 = \Bcal - \frac{7}{2} z + \frac{109}{8}$ and $\frac{109}{8} - \frac{529}{40} = \frac{2}{5}$, the failure of~\eqref{eq:alg-bound-2} combined with~\eqref{eq:R-quad} yields
+\begin{equation}\label{eq:contra-range}
+  \frac{3}{2} x + y \le \Rcal \le D \le \frac{2}{5}, \qquad 0 \le b \le \sqrt{4/5} < 1.
+\end{equation}
+We will derive the contradiction $\Rcal > D$.
+
+Writing $w_0 = z - 7/2$, we have $0 \le 9x + 4y \le 6D$ from~\eqref{eq:contra-range}. Substituting into $12 d = -\frac{3}{4} + 7 w_0 + w_0^2 + 9x + 4y$ gives
+\begin{equation}\label{eq:d-bounds}
+  -\frac{1}{16} - \frac{7b}{12} \le d \le m := \frac{11}{80} + \frac{7b}{12} - \frac{b^2}{6}.
+\end{equation}
+For $b < 1$, this implies $|d| < 3/4$. On the other hand, $x + y \le \frac{3}{2} x + y \le 2/5$, so $|X||Y| = \sqrt{(1-x)(1-y)} \ge \sqrt{1 - x - y} \ge \sqrt{3/5} > 3/4$. Consequently $X$ and $Y$ are nonzero and linearly independent. Let
+\begin{equation}\label{eq:L-c-def}
+  L = \spn(X, Y), \qquad n_X = \frac{X}{|X|}, \qquad n_Y = \frac{Y}{|Y|}, \qquad c = |\ip{n_X}{n_Y}| \le \frac{4}{3}|d| < 1.
+\end{equation}
+
+Since $\dim W_0 \le 3$ and $\dim L = 2$, the orthogonal complement of $L$ in $W_0$ has dimension at most one. If its dimension is one, pick a unit vector $n_0 \in L^\perp \cap W_0$ and take the singular value decomposition of the real $2 \times 2$ matrix $(\ip{C_{ij}}{n_0})_{i \in \{1,2\},\, j \in \{3,4\}}$. The left and right orthogonal matrices correspond to orthonormal changes of basis within $E$ and $F$, which preserve all invariants defined above and achieve $\ip{C_{14}}{n_0} = \ip{C_{23}}{n_0} = 0$, i.e., $C_{14}, C_{23} \in L$. (If $W_0 = L$, this holds in any adapted basis.) Fix this basis and write $S = |C_{14}|^2 + |C_{23}|^2$ and $T = |C_{13}|^2 + |C_{24}|^2$, so $M_0 = S + T$.
+
+Applying~\eqref{eq:pair-test} to the pairs $(e_1, e_3)$ and $(e_2, e_4)$ and using convexity of the squared norm yields
+\[
+  T \le 2 - \frac{1}{4}\bigl(|C_{11} + C_{33}|^2 + |C_{22} + C_{44}|^2\bigr) \le 2 - \frac{1}{2}|X + Y|^2.
+\]
+Substituting this and $P \le 2x$ into~\eqref{eq:R-def} gives
+\begin{equation}\label{eq:R-S}
+  \Rcal \ge 1 - d + x + \frac{3}{2} y - S.
+\end{equation}
+For any unit vector $n \in W_0$, let $U_n$ be the symmetric $4 \times 4$ matrix with entries $\ip{C_{ij}}{n}$, and put $H(n) = \sum_{i \le 2 < j} \ip{C_{ij}}{n}^2 = \|(U_n)_{EF}\|_{\HS}^2$. On the plane $L$, the operator $n_X \otimes n_X + n_Y \otimes n_Y$ has trace $2$ and determinant $1 - c^2$, so its eigenvalues are $1 \pm c$. Hence $(1-c)|q|^2 \le \ip{q}{n_X}^2 + \ip{q}{n_Y}^2$ for every $q \in L$. Applying this to $q = C_{14}, C_{23}$, summing, and adding the omitted $(13), (24)$ projection squares gives
+\begin{equation}\label{eq:S-proj}
+  (1 - c) S \le H(n_X) + H(n_Y).
+\end{equation}
+Note that for every unit $n$, the hypothesis $|C(v,v)| \le |v|^2$ means $-I \le U_n \le I$, and in particular $\|U_n\|_{\op} \le 1$. We now split according to the sign of $d$.
+
+\smallskip
+\noindent\textit{Case 1: $d < 0$.}
+For $U = U_{n_X}$, the squared Frobenius norm of the first two rows is at most $2$, while $\tr(U_{EE}) = 2|X|$ gives $\|U_{EE}\|_{\HS}^2 \ge 2|X|^2$, whence $H(n_X) \le 2 - 2|X|^2 = 2x$. Applying the same estimate to the last two rows of $U_{n_Y}$ gives $H(n_Y) \le 2y$. Setting $v = -d > 0$ and combining~\eqref{eq:contra-range}, \eqref{eq:R-S}, and~\eqref{eq:S-proj} yields
+\[
+  0 \ge \Rcal - D \ge 1 + v - D + \left(1 - \frac{2}{1-c}\right)(x + y) \ge 1 + v - \frac{2D}{1-c},
+\]
+where we used $x + y \le D$ and $1 - \frac{2}{1-c} < 0$. Since $c \le \frac{4}{3} v$, we obtain $(1+v)(1 - \frac{4}{3}v) \le 2D$. The left-hand side decreases for $v \ge 0$, so substituting $v \le \frac{1}{16} + \frac{7b}{12}$ from~\eqref{eq:d-bounds} gives
+\[
+  (1+v)\left(1 - \frac{4}{3} v\right) - 2D \ge \frac{167}{960} - \frac{7}{24} b + \frac{59}{108} b^2 > 0,
+\]
+as the discriminant of this quadratic is $-239/810 < 0$. This contradiction rules out $d < 0$.
+
+\smallskip
+\noindent\textit{Case 2: $d \ge 0$.}
+Here we sharpen the bounds on $H(n_X)$ and $H(n_Y)$ using positive semidefiniteness of $I - U$. For $U = U_{n_X}$, $i \in \{1, 2\}$, and any unit $w \in F$, restricting $I - U \ge 0$ to $\spn\{e_i, w\}$ gives $|\ip{U e_i}{w}|^2 \le (1 - U_{ii})\ip{(I-U)w}{w}$. Taking the supremum over unit $w \in F$ for each $i$ and summing over $i = 1, 2$ yields
+\[
+  H(n_X) \le \tr(I_E - U_{EE}) \, \|I_F - U_{FF}\|_{\op}.
+\]
+Note that this holds even when the blocks are singular. For any unit $w \in F$ with orthogonal unit partner $w' \in F$, writing $C(w,w) = Y + q$ gives $C(w',w') = Y - q$, so $|Y \pm q| \le 1$ implies $|q| \le \sqrt{y}$. Since $d \ge 0$, we have $\ip{U w}{w} = \ip{Y + q}{n_X} \ge d/|X| - \sqrt{y} \ge d - \sqrt{y}$, while $\tr(I_E - U_{EE}) = 2(1 - |X|) = \frac{2x}{1 + \sqrt{1-x}}$. Applying the same argument to $n_Y$ with $E$ and $F$ interchanged gives
+\begin{equation}\label{eq:H-psd}
+  H(n_X) \le \frac{2x(1 - d + \sqrt{y})}{1 + \sqrt{1-x}}, \qquad H(n_Y) \le \frac{2y(1 - d + \sqrt{x})}{1 + \sqrt{1-y}}.
+\end{equation}
+
+By Cauchy--Schwarz, $(x\sqrt{y} + y\sqrt{x})^2 \le 2xy(x+y) \le \frac{1}{2}(x+y)^3$. Because $x, y \le x+y \le 2/5$, inserting~\eqref{eq:H-psd} into~\eqref{eq:S-proj} yields
+\[
+  (1 - c) S \le \frac{2\bigl(1 - d + \sqrt{1/5}\bigr)}{1 + \sqrt{3/5}}(x + y) \le \left(\frac{5}{3} - d\right)(x + y),
+\]
+where the second inequality holds at $d = 0$ because $\sqrt{5} + 6 < 5\sqrt{3}$ ($720 < 1156$) and the coefficient of $-d$ on the left exceeds $1$. By~\eqref{eq:L-c-def}, $1 - c \ge 1 - \frac{4}{3} d$, so
+\[
+  S \le r(d)(x + y), \qquad r(d) := \frac{5 - 3d}{3 - 4d}, \qquad r'(d) = \frac{11}{(3 - 4d)^2} > 0.
+\]
+Using $0 \le d \le m < 3/4$ and $r(m) \ge 5/3$ in~\eqref{eq:R-S} together with $\frac{3}{2} x + y \le D$, we obtain (without ever dividing by $x$, $y$, or $x + y$)
+\begin{align}
+  \Rcal - D
+  &\ge 1 - m - D - \bigl(r(m) - 1\bigr) x - \left(r(m) - \frac{3}{2}\right) y \nonumber\\
+  &\ge 1 - m - D \max\left\{\frac{2 r(m) + 1}{3},\, r(m) - \frac{1}{2}\right\}. \label{eq:R-D-final}
+\end{align}
+Clearing the positive denominators $3 - 4m$ and $3(3 - 4m)$, strict positivity of the right-hand side of~\eqref{eq:R-D-final} is equivalent to $P_* > 0$ and $Q_* > 0$, where
+\[
+  P_* = (1 - m)(3 - 4m) - D\left(\frac{7}{2} - m\right), \qquad Q_* = 3(1 - m)(3 - 4m) - D(13 - 10m).
+\]
+Substituting $m = \frac{11}{80} + \frac{7b}{12} - \frac{b^2}{6}$, $D = \frac{2}{5} - \frac{b^2}{2}$, and $\ell = b - 1/2 \in [-1/2, 1/2)$ (so that $\ell^3 \le \ell^2/2$ for both signs of $\ell$) yields
+\begin{align*}
+  57600 P_* &= 1854 + 2640 \ell + 152440 \ell^2 - 39200 \ell^3 + 11200 \ell^4 \ge 1854 + 2640 \ell + 132840 \ell^2 > 0, \\
+  57600 Q_* &= 8928 + 48000 \ell + 348720 \ell^2 - 168000 \ell^3 + 67200 \ell^4 \ge 8928 + 48000 \ell + 264720 \ell^2 > 0,
+\end{align*}
+whose quadratic lower bounds have discriminants $-978\,171\,840 < 0$ and $-7\,149\,680\,640 < 0$, respectively. Thus $\Rcal > D$, contradicting~\eqref{eq:contra-range}. This completes the proof of Lemma~\ref{lem:codim3-alg} and hence of Theorem~\ref{thm:codim3}.
+
+\begin{remark}
+The dimension hypothesis $\dim \Ncal_x^1 \le 3$ enters the proof of Lemma~\ref{lem:codim3-alg} only through the single singular value decomposition on $L^\perp \cap W_0$. When $\dim(L^\perp \cap W_0) \ge 2$, the mixed blocks associated to distinct orthogonal normal directions cannot in general be simultaneously diagonalized by a single orthonormal change of bases in $E$ and $F$.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{And90}
+M.~T. Anderson, \emph{Convergence and rigidity of manifolds under Ricci curvature bounds}, Invent. Math. \textbf{102} (1990), 429--445.
+
+\bibitem{Ant11}
+Y.~Antol\'in, \emph{On Cayley graphs of virtually free groups}, Groups Complex. Cryptol. \textbf{3} (2011), 301--327.
+
+\bibitem{AX24}
+G.~Antonelli and K.~Xu, \emph{New spectral Bishop--Gromov and Bonnet--Myers theorems and applications to isoperimetry}, preprint, arXiv:2405.08918, 2024.
+
+\bibitem{AFLR07}
+D.~Azagra, J.~Ferrera, F.~L\'opez-Mesas, and Y.~Rangel, \emph{Smooth approximation of Lipschitz functions on Riemannian manifolds}, J. Math. Anal. Appl. \textbf{326} (2007), 1370--1378.
+
+\bibitem{CL20}
+O.~Chodosh and C.~Li, \emph{Generalized soap bubbles and the topology of manifolds with positive scalar curvature}, Ann. of Math. (2) \textbf{199} (2024), 707--740.
+
+\bibitem{CL26}
+O.~Chodosh and C.~Li, \emph{Immersions with small normal curvature}, preprint, arXiv:2602.15728, 2026.
+
+\bibitem{CLL21}
+O.~Chodosh, C.~Li, and Y.~Liokumovich, \emph{Classifying sufficiently connected PSC manifolds in $4$ and $5$ dimensions}, Geom. Topol. \textbf{27} (2023), 1635--1655.
+
+\bibitem{CLMS24}
+O.~Chodosh, C.~Li, P.~Minter, and D.~Stryker, \emph{Stable minimal hypersurfaces in $\R^5$}, preprint, arXiv:2401.01492, 2024.
+
+\bibitem{DT26}
+L.~Duan and R.~Tian, \emph{Sharp normal curvature bounds for codimension-two immersions in a ball}, preprint, arXiv:2612.46092, 2026.
+
+\bibitem{Kry12}
+N.~V. Krylov, \emph{Some $L_p$-estimates for elliptic and parabolic operators with measurable coefficients}, Discrete Contin. Dyn. Syst. Ser. B \textbf{17} (2012), 2073--2090.
+
+\bibitem{KOV24}
+M.~Kunzinger, A.~Ohanyan, and A.~Vardabasso, \emph{Ricci curvature bounds and rigidity for non-smooth Riemannian and semi-Riemannian metrics}, preprint, arXiv:2406.06762, 2024.
+
+\bibitem{Ma24}
+J.~Ma, \emph{Urysohn $1$-width for $4$ and $5$ manifolds with positive biRicci curvature}, preprint, arXiv:2402.18141, 2024.
+
+\bibitem{Man05}
+J.~F. Manning, \emph{Geometry of pseudocharacters}, Geom. Topol. \textbf{9} (2005), 1147--1185.
+
+\bibitem{Maz24}
+L.~Mazet, \emph{Stable minimal hypersurfaces in $\R^6$}, preprint, arXiv:2405.14676, 2024.
+
+\bibitem{Pet16}
+P.~Petersen, \emph{Riemannian Geometry}, 3rd ed., Graduate Texts in Mathematics, vol.~171, Springer, Cham, 2016.
+
+\bibitem{SY97}
+Y.~Shen and R.~Ye, \emph{On the geometry and topology of manifolds of positive bi-Ricci curvature}, preprint, arXiv:dg-ga/9708014, 1997.
+
+\bibitem{TWWY15}
+V.~Tosatti, Y.~Wang, B.~Weinkove, and X.~Yang, \emph{$C^{2,\alpha}$ estimates for nonlinear elliptic equations in complex and almost complex geometry}, Calc. Var. Partial Differential Equations \textbf{54} (2015), 431--453.
+
+\end{thebibliography}
+
+\end{document}

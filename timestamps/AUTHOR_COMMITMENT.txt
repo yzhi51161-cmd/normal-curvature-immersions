@@ -1,0 +1,11 @@
+Salted SHA-256 Authorship Commitment
+====================================
+
+SHA256(preimage) = dcabda4f6ea0191b8587bea8f0ba0097f4d6ace499cb3f578c76d3a33796984b
+SHA256(SHA256SUMS.txt) = 1bed367d64d4c302ff42d3808310f3cfd8808292a31f2b25be71c1d303748353
+
+The preimage binds the SHA-256 digest of timestamps/SHA256SUMS.txt to the
+author identity string and a 256-bit random salt held privately offline.
+Revealing the preimage cryptographically verifies authorship of the
+manuscripts listed in SHA256SUMS.txt without disclosing identity prior to
+formal submission.
